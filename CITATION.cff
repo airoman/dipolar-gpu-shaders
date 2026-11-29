@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use these branchless GPU shader primitives or demos, please cite this repository."
+title: "Dipolar GPU Shaders: Branchless, Zero-NaN Primitives for GLSL, HLSL, WGSL, CUDA & Unity Compute"
+authors:
+  - family-names: "Ramírez Tamayo"
+    given-names: "Mariano Martín"
+    orcid: "https://orcid.org/0009-0005-6194-1845"
+    affiliation: "Independent Researcher (Computer Engineering studies, Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico)"
+date-released: 2026-11-28
+license: Apache-2.0
+repository-code: "https://github.com/airoman/dipolar-gpu-shaders"

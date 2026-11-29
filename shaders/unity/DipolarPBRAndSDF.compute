@@ -1,0 +1,74 @@
+// ============================================================================
+// DipolarPBRAndSDF.compute — Unity Compute Shader (HLSL)
+// Demonstrates branchless SDF ray-marching + Cook-Torrance GGX PBR + dipolar lights.
+// Series: Dipolar Geometry | Certified in Lean 4 (DOI: 10.5281/zenodo.24639842)
+// ============================================================================
+#pragma kernel CSMain
+#include "../hlsl/dipolar_math.hlsl"
+
+RWTexture2D<float4> Result;
+float _Time;
+float _Eps;
+
+float sdTorus(float3 p, float2 t) {
+    float2 q = float2(length(p.xz) - t.x, p.y);
+    return length(q) - t.y;
+}
+
+float3 calcNormalDipolar(float3 p, float eps) {
+    const float h = 0.001;
+    const float2 k = float2(1.0, -1.0);
+    float3 g = k.xyy * sdTorus(p + k.xyy * h, float2(1.0, 0.35)) +
+               k.yyx * sdTorus(p + k.yyx * h, float2(1.0, 0.35)) +
+               k.yxy * sdTorus(p + k.yxy * h, float2(1.0, 0.35)) +
+               k.xxx * sdTorus(p + k.xxx * h, float2(1.0, 0.35));
+    return DipolarNormalize(g, eps);
+}
+
+[numthreads(8, 8, 1)]
+void CSMain(uint3 id : SV_DispatchThreadID) {
+    uint w, h;
+    Result.GetDimensions(w, h);
+    if (id.x >= w || id.y >= h) return;
+
+    float2 uv = (float2(id.xy) - 0.5 * float2(w, h)) / float(h);
+    float eps = max(_Eps, 1e-4);
+
+    float3 ro = float3(0.0, 0.8, 3.2);
+    float3 rd = DipolarNormalize(float3(uv, -1.4), eps);
+
+    float t = 0.0;
+    for (int i = 0; i < 64; i++) {
+        float d = sdTorus(ro + rd * t, float2(1.0, 0.35));
+        t += d;
+        if (d < 0.001 || t > 12.0) break;
+    }
+
+    float3 col = float3(0.04, 0.06, 0.11);
+    if (t < 12.0) {
+        float3 p = ro + rd * t;
+        float3 N = calcNormalDipolar(p, eps);
+        float3 V = DipolarNormalize(ro - p, eps);
+        float3 lightPos = float3(1.4 * cos(_Time), 0.7 * sin(_Time * 1.3), 1.4 * sin(_Time));
+        float3 Lvec = lightPos - p;
+        float distSq = dot(Lvec, Lvec);
+        float3 L = DipolarNormalize(Lvec, eps);
+        float3 H = DipolarNormalize(V + L, eps);
+
+        float NdotV = max(dot(N, V), 0.0);
+        float NdotL = max(dot(N, L), 0.0);
+        float NdotH = max(dot(N, H), 0.0);
+
+        float rough = 0.25;
+        float a2 = rough * rough * rough * rough;
+        float denom = NdotH * NdotH * (a2 - 1.0) + 1.0;
+        float D = a2 * DipolarInv(3.14159265 * denom * denom, eps);
+        float F = 0.04 + 0.96 * pow(1.0 - max(dot(H, V), 0.0), 5.0);
+        float G = (NdotV * NdotL) * DipolarInv((NdotV + 0.2) * (NdotL + 0.2), eps);
+
+        float spec = DipolarPBRSpecular(D, F, G, NdotV, NdotL, eps);
+        float atten = DipolarLightAtten(distSq, eps);
+        col = (float3(0.18, 0.45, 0.85) * NdotL + float3(1.0, 0.92, 0.78) * spec) * atten * 2.5;
+    }
+    Result[id.xy] = float4(col / (col + 1.0), 1.0);
+}
