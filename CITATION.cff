@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you reference this formalization, software library, or paper, please cite it as below."
+type: software
+title: "Dipolar GPU Shaders: Branchless, Zero-NaN Primitives for GLSL, HLSL, WGSL, CUDA & Unity Compute"
+authors:
+  - family-names: "Ramírez Tamayo"
+    given-names: "Mariano Martín"
+    affiliation: "Independent Researcher (Computer Engineering studies, Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico)"
+    orcid: "https://orcid.org/0009-0005-6194-1845"
+version: "1.0.0"
+date-released: "2026-12-01"
+repository-code: "https://github.com/airoman/dipolar-gpu-shaders"
+url: "https://github.com/airoman/dipolar-gpu-shaders"
+license: "Apache-2.0"
+keywords:
+  - "Dipolar Geometry"
+  - "GPU Shaders"
+  - "Branchless Programming"
+  - "GLSL"
+  - "HLSL"
+  - "WGSL"
+  - "CUDA"
+  - "Unity Compute"
+  - "Computer Graphics"
+  - "Lean 4"
+abstract: >-
+  Production single-header branchless GPU math library across 5 shader backends (GLSL, HLSL, WGSL, CUDA, Unity Compute) paired with a zero-dependency WebGL2 playground and 200,009-input edge-case stress benchmark (0 NaN/Inf, exact odd symmetry), backed by Lean 4 proofs in the Dipolar Geometry series.

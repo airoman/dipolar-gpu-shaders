@@ -1,0 +1,6 @@
+# Force binary treatment for PDFs, tarballs, and media across platforms
+*.pdf binary
+*.gz binary
+*.gif binary
+*.mp4 binary
+*.png binary

@@ -1,0 +1,54 @@
+{
+  "title": "Dipolar GPU Shaders: Branchless, Zero-NaN Primitives for GLSL, HLSL, WGSL, CUDA & Unity Compute",
+  "upload_type": "software",
+  "description": "Production single-header branchless GPU math library across 5 shader backends (GLSL, HLSL, WGSL, CUDA, Unity Compute) paired with a zero-dependency WebGL2 playground and 200,009-input edge-case stress benchmark (0 NaN/Inf, exact odd symmetry), backed by Lean 4 proofs in the Dipolar Geometry series.",
+  "creators": [
+    {
+      "name": "Ramírez Tamayo, Mariano Martín",
+      "affiliation": "Independent Researcher (Computer Engineering studies, Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico)",
+      "orcid": "0009-0005-6194-1845"
+    }
+  ],
+  "license": "apache-2.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "Dipolar Geometry",
+    "GPU Shaders",
+    "Branchless Programming",
+    "GLSL",
+    "HLSL",
+    "WGSL",
+    "CUDA",
+    "Unity Compute",
+    "Computer Graphics",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/airoman/dipolar-geometry",
+      "relation": "isPartOf",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24639842",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24639898",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24639811",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24556170",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}
