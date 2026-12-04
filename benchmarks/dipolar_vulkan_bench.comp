@@ -1,0 +1,202 @@
+#version 450
+layout(local_size_x = 256) in;
+
+layout(push_constant) uniform Push {
+    uint count;
+    uint mode;   // 0: Dipolar FMA inv, 1: Multi-regime guarded inv, 2: Transcendental SLERP, 3: Dipolar zero-trig rotor, 4: E8 240-root LUT, 5: Dipolar O(8) E8, 6: Proper unit-qr Dual Quat 6DoF, 7: Dipolar S3xS3 6DoF bi-rotor
+    uint iters;
+    float eps2;
+} pc;
+
+layout(std430, binding = 0) readonly buffer InBuf {
+    vec4 data_in[];
+};
+
+layout(std430, binding = 1) writeonly buffer OutBuf {
+    vec4 data_out[];
+};
+
+void quantize_d8_pair(vec4 a, vec4 b, out vec4 qa, out vec4 qb, out float dist2) {
+    vec4 ra = round(a);
+    vec4 rb = round(b);
+    vec4 da = a - ra;
+    vec4 db = b - rb;
+    vec4 aa = abs(da);
+    vec4 ab = abs(db);
+    float s = ra.x + ra.y + ra.z + ra.w + rb.x + rb.y + rb.z + rb.w;
+    int parity = int(round(s)) & 1;
+    if (parity != 0) {
+        int best = 0;
+        float m = aa.x;
+        if (aa.y > m) { m = aa.y; best = 1; }
+        if (aa.z > m) { m = aa.z; best = 2; }
+        if (aa.w > m) { m = aa.w; best = 3; }
+        if (ab.x > m) { m = ab.x; best = 4; }
+        if (ab.y > m) { m = ab.y; best = 5; }
+        if (ab.z > m) { m = ab.z; best = 6; }
+        if (ab.w > m) { m = ab.w; best = 7; }
+        if (best == 0) ra.x += (da.x >= 0.0 ? 1.0 : -1.0);
+        else if (best == 1) ra.y += (da.y >= 0.0 ? 1.0 : -1.0);
+        else if (best == 2) ra.z += (da.z >= 0.0 ? 1.0 : -1.0);
+        else if (best == 3) ra.w += (da.w >= 0.0 ? 1.0 : -1.0);
+        else if (best == 4) rb.x += (db.x >= 0.0 ? 1.0 : -1.0);
+        else if (best == 5) rb.y += (db.y >= 0.0 ? 1.0 : -1.0);
+        else if (best == 6) rb.z += (db.z >= 0.0 ? 1.0 : -1.0);
+        else rb.w += (db.w >= 0.0 ? 1.0 : -1.0);
+    }
+    vec4 ea = a - ra;
+    vec4 eb = b - rb;
+    qa = ra;
+    qb = rb;
+    dist2 = dot(ea, ea) + dot(eb, eb);
+}
+
+void main() {
+    uint gid = gl_GlobalInvocationID.x;
+    if (gid >= pc.count) return;
+
+    vec4 q = data_in[gid];
+    vec4 acc = q;
+
+    if (pc.mode == 0u) {
+        // [1B] Dipolar Branchless Coquaternion Light-Cone Inverse (single-pass SSBO or multi-step)
+        for (uint k = 0u; k < pc.iters; ++k) {
+            float N = (acc.w * acc.w + acc.x * acc.x) - (acc.y * acc.y + acc.z * acc.z);
+            float s = N / fma(N, N, pc.eps2);
+            acc = vec4(acc.x * s, acc.y * s, acc.z * s, acc.w * s) + q * 0.01;
+        }
+    } else if (pc.mode == 1u) {
+        // [1A] Multi-Regime Guarded Coquaternion Inverse (with atan/sqrt near-singular damping)
+        for (uint k = 0u; k < pc.iters; ++k) {
+            float N = (acc.w * acc.w + acc.x * acc.x) - (acc.y * acc.y + acc.z * acc.z);
+            float aN = abs(N);
+            if (aN < 1e-7) {
+                acc = vec4(0.0) + q * 0.01;
+            } else if (aN < 1e-3) {
+                float theta = atan(N, sqrt(pc.eps2));
+                float s = sin(theta) / sqrt(fma(N, N, pc.eps2));
+                acc = vec4(acc.x * s, acc.y * s, acc.z * s, acc.w * s) + q * 0.01;
+            } else {
+                float invN = 1.0 / N;
+                acc = vec4(acc.x * invN, acc.y * invN, acc.z * invN, acc.w * invN) + q * 0.01;
+            }
+        }
+    } else if (pc.mode == 2u) {
+        // [2A] Transcendental SFU SLERP (acos + 3x sin + inversesqrt)
+        vec4 target = normalize(vec4(0.35, -0.45, 0.65, 0.50));
+        for (uint k = 0u; k < pc.iters; ++k) {
+            acc *= inversesqrt(max(dot(acc, acc), 1e-20));
+            float d = dot(acc, target);
+            vec4 b = (d < 0.0) ? -target : target;
+            float ad = clamp(abs(d), 0.0, 0.99999);
+            float omega = acos(ad);
+            float invSin = 1.0 / max(sin(omega), 1e-6);
+            float w0 = sin(0.65 * omega) * invSin;
+            float w1 = sin(0.35 * omega) * invSin;
+            acc = acc * w0 + b * w1 + q * 1e-4;
+        }
+    } else if (pc.mode == 3u) {
+        // [2B] Dipolar Zero-Trig Chordal + Newton-Schulz Polish (pure FMA, 0 DIV, 0 SFU!)
+        // Once inputs lie near S^3, m = (1-t)*a + t*b has N1 in [0.5, 1.0], where 1x/2x Newton-Schulz
+        // c = 0.5*(3 - N) uses ZERO divisions and ZERO square roots!
+        vec4 target = normalize(vec4(0.35, -0.45, 0.65, 0.50));
+        for (uint k = 0u; k < pc.iters; ++k) {
+            float d = dot(acc, target);
+            vec4 b = (d < 0.0) ? -target : target;
+            vec4 m = 0.65 * acc + 0.35 * b;
+            float N1 = dot(m, m);
+            m *= 0.5 * (3.0 - N1);
+            float N2 = dot(m, m);
+            acc = m * (0.5 * (3.0 - N2)) + q * 1e-4;
+        }
+    } else if (pc.mode == 4u) {
+        // [3A] 240-Root E8 Shell Search
+        vec4 x0 = acc;
+        vec4 x1 = acc.wzyx * 0.75 + vec4(0.15, -0.35, 0.45, -0.25);
+        float bestDist = 1e30;
+        vec4 best0 = vec4(0.0);
+        float coords[8] = float[8](x0.x, x0.y, x0.z, x0.w, x1.x, x1.y, x1.z, x1.w);
+        for (int i = 0; i < 8; ++i) {
+            for (int j = i + 1; j < 8; ++j) {
+                for (int s1 = -1; s1 <= 1; s1 += 2) {
+                    for (int s2 = -1; s2 <= 1; s2 += 2) {
+                        float d2 = 0.0;
+                        for (int c = 0; c < 8; ++c) {
+                            float rc = (c == i) ? float(s1) : ((c == j) ? float(s2) : 0.0);
+                            float diff = coords[c] - rc;
+                            d2 = fma(diff, diff, d2);
+                        }
+                        if (d2 < bestDist) {
+                            bestDist = d2;
+                            best0 = vec4(float(i), float(j), float(s1), d2);
+                        }
+                    }
+                }
+            }
+        }
+        for (uint mask = 0u; mask < 256u; ++mask) {
+            if ((bitCount(mask) & 1) != 0) continue;
+            float d2 = 0.0;
+            for (int c = 0; c < 8; ++c) {
+                float rc = ((mask & (1u << uint(c))) != 0u) ? -0.5 : 0.5;
+                float diff = coords[c] - rc;
+                d2 = fma(diff, diff, d2);
+            }
+            if (d2 < bestDist) {
+                bestDist = d2;
+                best0 = vec4(float(mask), bestDist, 0.5, -0.5);
+            }
+        }
+        acc = best0;
+    } else if (pc.mode == 5u) {
+        // [3B] Table-Free O(8) Conway-Sloane E8 Coset Quantizer
+        vec4 x0 = acc;
+        vec4 x1 = acc.wzyx * 0.75 + vec4(0.15, -0.35, 0.45, -0.25);
+        vec4 q0a, q0b, q1a, q1b;
+        float d0, d1;
+        quantize_d8_pair(x0, x1, q0a, q0b, d0);
+        quantize_d8_pair(x0 - vec4(0.5), x1 - vec4(0.5), q1a, q1b, d1);
+        q1a += vec4(0.5);
+        q1b += vec4(0.5);
+        acc = (d0 <= d1) ? vec4(q0a.xy, q0b.xy) : vec4(q1a.xy, q1b.xy);
+    } else if (pc.mode == 6u) {
+        // [4A] Proper Unit-qr Trigonometric + Sqrt Dual-Quaternion 6DoF Encoding
+        for (uint k = 0u; k < pc.iters; ++k) {
+            vec3 axis = acc.xyz;
+            float angle = length(axis) + 1e-6;
+            vec3 n = axis / angle;
+            float s = sin(0.5 * angle);
+            float c = cos(0.5 * angle);
+            vec4 qr = vec4(n * s, c);
+            qr *= inversesqrt(dot(qr, qr));
+            vec3 t = vec3(acc.w * 500.0, acc.x * 300.0, acc.y * -400.0);
+            // qd = 0.5 * t * qr
+            vec4 qd = 0.5 * vec4(
+                 t.x * qr.w + t.y * qr.z - t.z * qr.y,
+                -t.x * qr.z + t.y * qr.w + t.z * qr.x,
+                 t.x * qr.y - t.y * qr.x + t.z * qr.w,
+                -t.x * qr.x - t.y * qr.y - t.z * qr.z
+            );
+            acc = qr + qd * 1e-5;
+        }
+    } else if (pc.mode == 7u) {
+        // [4B] Zero-Trig Compact S3 x S3 subset S7 Cayley Bi-Rotor 6DoF Encoding
+        const float inv2L = 1.0 / 2000.0;
+        const float invSqrt2 = 0.70710678;
+        for (uint k = 0u; k < pc.iters; ++k) {
+            vec3 g = 0.5 * acc.xyz;
+            float g2 = dot(g, g);
+            float inv1g = 1.0 / (1.0 + g2);
+            vec4 r = vec4(2.0 * g * inv1g, (1.0 - g2) * inv1g);
+
+            vec3 u = vec3(acc.w * 500.0, acc.x * 300.0, acc.y * -400.0) * inv2L;
+            float u2 = dot(u, u);
+            float inv1u = 1.0 / (1.0 + u2);
+            vec4 qt = vec4(2.0 * u * inv1u, (1.0 - u2) * inv1u);
+
+            acc = invSqrt2 * (r + qt * 0.01);
+        }
+    }
+
+    data_out[gid] = acc;
+}
