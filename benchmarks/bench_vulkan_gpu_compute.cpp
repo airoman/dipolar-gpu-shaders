@@ -1,15 +1,17 @@
 // ============================================================================
 // bench_vulkan_gpu_compute.cpp
-// Hardware Vulkan 1.2+ Compute Shader Benchmark with vkCmdWriteTimestamp
-// Measures physical SIMT GPU device execution time (excluding PCIe upload)
-// across 16,777,216 vec4 elements (268.4 MB SSBO footprint) on discrete GPUs:
-//   [1] Coquaternion Light-Cone Inversion (0% clean vs. 50% mixed warp-divergent)
-//   [2] 3D Rotor Blending (Transcendental SFU SLERP vs. Zero-Trig Dipolar Polish)
-//   [3] 8D E8 Vector Quantization (240-Root Shell Search vs. O(8) Conway-Sloane)
+// Hardware Vulkan 1.2+ Compute Shader Benchmark with Chained Single-Submission
+// vkCmdWriteTimestamp + Pipeline Execution Barriers (Zero Host-Idle DVFS Drop!)
 //
-// Build (Windows MinGW/GCC + Vulkan SDK):
-//   glslangValidator -V benchmarks/dipolar_vulkan_bench.comp -o benchmarks/dipolar_vulkan_bench.spv
-//   g++ -std=c++17 -O3 benchmarks/bench_vulkan_gpu_compute.cpp -IE:/VulkanSDK/1.4.341.1/Include -LE:/VulkanSDK/1.4.341.1/Lib -lvulkan-1 -o bench_vulkan_gpu
+// Why single-submission chained command buffers matter on Windows WDDM GPUs:
+// Submitting 1.6 ms dispatches one-by-one with `vkQueueWaitIdle` between every
+// trial introduces ~1 ms PCIe/OS round-trip idle gaps, allowing modern NVIDIA/AMD
+// boost governors (DVFS) to toggle between P0 (~2.6 GHz) and P2 (~1.35 GHz) mid-run
+// (producing bimodal ~1.6 ms vs ~2.7 ms clusters). Recording warmup + all 25 timed
+// dispatches back-to-back inside ONE command buffer separated by `VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT`
+// execution barriers keeps the GPU continuously occupied in its steady P0 state
+// without requiring Administrator `nvidia-smi -lgc` privileges, and reports
+// Median, Interquartile Range (IQR = P75 - P25), Min, and Max!
 // ============================================================================
 
 #include <vulkan/vulkan.h>
@@ -103,7 +105,6 @@ int main(int argc, char** argv) {
     std::vector<VkPhysicalDevice> pdevs(dev_count);
     VK_CHECK(vkEnumeratePhysicalDevices(instance, &dev_count, pdevs.data()));
 
-    // Prefer discrete GPU
     VkPhysicalDevice pdev = pdevs[0];
     for (auto d : pdevs) {
         VkPhysicalDeviceProperties pr{};
@@ -146,7 +147,7 @@ int main(int argc, char** argv) {
     VkQueue queue = VK_NULL_HANDLE;
     vkGetDeviceQueue(dev, compute_qf, 0, &queue);
 
-    // 16,777,216 vec4 elements = 268.44 MB per buffer (device-local VRAM)
+    // 16,777,216 vec4 elements = 256.00 MB per buffer (device-local VRAM)
     const uint32_t N = 16u * 1024u * 1024u;
     const VkDeviceSize BYTES = static_cast<VkDeviceSize>(N) * sizeof(float) * 4u;
 
@@ -166,7 +167,6 @@ int main(int argc, char** argv) {
                   VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
                   VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, dev_out, mem_dev_out);
 
-    // Descriptor layout & pipeline
     VkDescriptorSetLayoutBinding binds[2]{};
     binds[0].binding = 0;
     binds[0].descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
@@ -209,7 +209,7 @@ int main(int argc, char** argv) {
     cpci.stage.pName = "main";
     cpci.layout = playout;
     VkPipeline pipeline = VK_NULL_HANDLE;
-    VK_CHECK(vkCreateComputePipelines(dev, VK_NULL_HANDLE, 1, &cpci, nullptr, &pipeline));
+    VK_CHECK(vkCreateComputePipelines(dev, VK_NULL_HANDLE, 1, cpci.stage.module ? &cpci : nullptr, nullptr, &pipeline));
 
     VkDescriptorPoolSize dps{VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 2};
     VkDescriptorPoolCreateInfo dpci{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};
@@ -258,9 +258,10 @@ int main(int argc, char** argv) {
     VkCommandBuffer cmd = VK_NULL_HANDLE;
     VK_CHECK(vkAllocateCommandBuffers(dev, &cbai, &cmd));
 
+    const uint32_t MAX_TRIALS = 32;
     VkQueryPoolCreateInfo qpci{VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO};
     qpci.queryType = VK_QUERY_TYPE_TIMESTAMP;
-    qpci.queryCount = 2;
+    qpci.queryCount = MAX_TRIALS * 4u;
     VkQueryPool qpool = VK_NULL_HANDLE;
     VK_CHECK(vkCreateQueryPool(dev, &qpci, nullptr, &qpool));
 
@@ -273,21 +274,18 @@ int main(int argc, char** argv) {
         for (uint32_t i = 0; i < N; ++i) {
             float p = u01(rng);
             if (p < null_prob * 0.5f) {
-                // Near-light-cone without producing subnormal denormals: N ~ 2e-5
                 float a = uval(rng), b = uval(rng);
                 ptr[4 * i + 0] = a;
                 ptr[4 * i + 1] = b;
                 ptr[4 * i + 2] = a;
                 ptr[4 * i + 3] = b + 1e-5f;
             } else if (p < null_prob) {
-                // Near-singular transition zone |N| < 1e-3 (triggers SFU branch inside warp)
                 float a = uval(rng);
                 ptr[4 * i + 0] = a;
                 ptr[4 * i + 1] = 0.0f;
                 ptr[4 * i + 2] = std::sqrt(a * a - 2e-4f);
                 ptr[4 * i + 3] = 0.0f;
             } else {
-                // Clean positive/negative hyperbolic elements
                 float sgn = (i & 1u) ? 1.0f : -1.0f;
                 ptr[4 * i + 0] = (sgn > 0) ? uval(rng) : 0.2f;
                 ptr[4 * i + 1] = 0.3f;
@@ -312,57 +310,95 @@ int main(int argc, char** argv) {
 
     struct BenchStats {
         double median_ms;
-        double mean_ms;
-        double sd_ms;
+        double iqr_ms;
+        double min_ms;
+        double max_ms;
         uint32_t nan_count;
         double checksum;
     };
 
-    auto run_kernel = [&](uint32_t count_elems, uint32_t mode, uint32_t iters, int warmups = 12, int trials = 25) -> BenchStats {
-        PushConstants pc{count_elems, mode, iters, 1e-10f};
+    struct PairStats {
+        BenchStats base;
+        BenchStats dip;
+        double med_ratio;
+        double iqr_ratio;
+        double min_ratio;
+    };
+
+    // Interleaved A/B single-submission command buffer:
+    // Alternates Baseline -> Dipolar inside the SAME command buffer for all `trials` pairs!
+    // Every pair (t) experiences the exact same instantaneous GPU DVFS clock state.
+    auto run_interleaved_pair = [&](uint32_t count_elems, uint32_t mode_base, uint32_t mode_dip,
+                                    uint32_t iters, uint32_t warmups = 24u, uint32_t trials = 25u) -> PairStats {
+        PushConstants pc_base{count_elems, mode_base, iters, 1e-10f};
+        PushConstants pc_dip{count_elems, mode_dip, iters, 1e-10f};
         uint32_t groups = (count_elems + 255u) / 256u;
-        std::vector<double> times;
-        times.reserve(trials);
 
-        for (int t = -warmups; t < trials; ++t) {
-            VkCommandBufferBeginInfo bi{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
-            bi.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
-            VK_CHECK(vkBeginCommandBuffer(cmd, &bi));
-            vkCmdResetQueryPool(cmd, qpool, 0, 2);
-            vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, pipeline);
-            vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, playout, 0, 1, &dset, 0, nullptr);
-            vkCmdPushConstants(cmd, playout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(pc), &pc);
-            vkCmdWriteTimestamp(cmd, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, qpool, 0);
-            vkCmdDispatch(cmd, groups, 1, 1);
-            vkCmdWriteTimestamp(cmd, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, qpool, 1);
-            VK_CHECK(vkEndCommandBuffer(cmd));
+        VkMemoryBarrier mb{VK_STRUCTURE_TYPE_MEMORY_BARRIER};
+        mb.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
+        mb.dstAccessMask = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
 
-            VkSubmitInfo si{VK_STRUCTURE_TYPE_SUBMIT_INFO};
-            si.commandBufferCount = 1;
-            si.pCommandBuffers = &cmd;
-            VK_CHECK(vkQueueSubmit(queue, 1, &si, VK_NULL_HANDLE));
-            VK_CHECK(vkQueueWaitIdle(queue));
-
-            if (t >= 0) {
-                uint64_t ts[2]{};
-                VK_CHECK(vkGetQueryPoolResults(dev, qpool, 0, 2, sizeof(ts), ts, sizeof(uint64_t),
-                                               VK_QUERY_RESULT_64_BIT | VK_QUERY_RESULT_WAIT_BIT));
-                double ms = static_cast<double>(ts[1] - ts[0]) * ns_per_tick * 1e-6;
-                times.push_back(ms);
-            }
-        }
-
-        // Read back output to audit 0 NaN and prevent dead-code optimization
-        VkDeviceSize copy_bytes = static_cast<VkDeviceSize>(count_elems) * sizeof(float) * 4u;
         VkCommandBufferBeginInfo bi{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
         bi.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+        VK_CHECK(vkBeginCommandBuffer(cmd, &bi));
+        vkCmdResetQueryPool(cmd, qpool, 0, trials * 4u);
+        vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, pipeline);
+        vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, playout, 0, 1, &dset, 0, nullptr);
+
+        for (uint32_t w = 0; w < warmups; ++w) {
+            const auto& pw = (w & 1u) ? pc_dip : pc_base;
+            vkCmdPushConstants(cmd, playout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(pw), &pw);
+            vkCmdDispatch(cmd, groups, 1, 1);
+            vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+                                 VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 1, &mb, 0, nullptr, 0, nullptr);
+        }
+
+        for (uint32_t t = 0; t < trials; ++t) {
+            // A: Baseline
+            vkCmdPushConstants(cmd, playout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(pc_base), &pc_base);
+            vkCmdWriteTimestamp(cmd, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, qpool, 4u * t + 0u);
+            vkCmdDispatch(cmd, groups, 1, 1);
+            vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+                                 VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, 0, 1, &mb, 0, nullptr, 0, nullptr);
+            vkCmdWriteTimestamp(cmd, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, qpool, 4u * t + 1u);
+
+            // B: Dipolar (immediately adjacent at the exact same GPU P-state!)
+            vkCmdPushConstants(cmd, playout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(pc_dip), &pc_dip);
+            vkCmdWriteTimestamp(cmd, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, qpool, 4u * t + 2u);
+            vkCmdDispatch(cmd, groups, 1, 1);
+            vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+                                 VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, 0, 1, &mb, 0, nullptr, 0, nullptr);
+            vkCmdWriteTimestamp(cmd, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, qpool, 4u * t + 3u);
+        }
+        VK_CHECK(vkEndCommandBuffer(cmd));
+
+        VkSubmitInfo si{VK_STRUCTURE_TYPE_SUBMIT_INFO};
+        si.commandBufferCount = 1;
+        si.pCommandBuffers = &cmd;
+        VK_CHECK(vkQueueSubmit(queue, 1, &si, VK_NULL_HANDLE));
+        VK_CHECK(vkQueueWaitIdle(queue));
+
+        std::vector<uint64_t> ts(trials * 4u, 0);
+        VK_CHECK(vkGetQueryPoolResults(dev, qpool, 0, trials * 4u, ts.size() * sizeof(uint64_t),
+                                       ts.data(), sizeof(uint64_t),
+                                       VK_QUERY_RESULT_64_BIT | VK_QUERY_RESULT_WAIT_BIT));
+
+        std::vector<double> tb(trials), td(trials), ratios(trials);
+        for (uint32_t t = 0; t < trials; ++t) {
+            tb[t] = static_cast<double>(ts[4u * t + 1u] - ts[4u * t + 0u]) * ns_per_tick * 1e-6;
+            td[t] = static_cast<double>(ts[4u * t + 3u] - ts[4u * t + 2u]) * ns_per_tick * 1e-6;
+            ratios[t] = tb[t] / td[t];
+        }
+        std::sort(tb.begin(), tb.end());
+        std::sort(td.begin(), td.end());
+        std::sort(ratios.begin(), ratios.end());
+
+        // Read back final Dipolar output to verify 0 NaN
+        VkDeviceSize copy_bytes = static_cast<VkDeviceSize>(count_elems) * sizeof(float) * 4u;
         VK_CHECK(vkBeginCommandBuffer(cmd, &bi));
         VkBufferCopy cp{0, 0, copy_bytes};
         vkCmdCopyBuffer(cmd, dev_out, stage_out, 1, &cp);
         VK_CHECK(vkEndCommandBuffer(cmd));
-        VkSubmitInfo si{VK_STRUCTURE_TYPE_SUBMIT_INFO};
-        si.commandBufferCount = 1;
-        si.pCommandBuffers = &cmd;
         VK_CHECK(vkQueueSubmit(queue, 1, &si, VK_NULL_HANDLE));
         VK_CHECK(vkQueueWaitIdle(queue));
 
@@ -377,74 +413,81 @@ int main(int argc, char** argv) {
         }
         vkUnmapMemory(dev, mem_stage_out);
 
-        std::sort(times.begin(), times.end());
-        double med = times[times.size() / 2];
-        double mean = std::accumulate(times.begin(), times.end(), 0.0) / times.size();
-        double sq = 0.0;
-        for (double x : times) sq += (x - mean) * (x - mean);
-        double sd = std::sqrt(sq / (times.size() - 1));
-        return {med, mean, sd, nans, csum};
+        BenchStats sb{tb[trials / 2u], tb[(3u * trials) / 4u] - tb[trials / 4u], tb.front(), tb.back(), 0u, 0.0};
+        BenchStats sd{td[trials / 2u], td[(3u * trials) / 4u] - td[trials / 4u], td.front(), td.back(), nans, csum};
+        double r_med = ratios[trials / 2u];
+        double r_iqr = ratios[(3u * trials) / 4u] - ratios[trials / 4u];
+        return {sb, sd, r_med, r_iqr, sb.min_ms / sd.min_ms};
     };
 
-    std::printf("==================================================================================\n");
-    std::printf("  VULKAN HARDWARE GPU COMPUTE BENCHMARK (vkCmdWriteTimestamp, 25-Trial Medians)\n");
+    std::printf("==========================================================================================\n");
+    std::printf("  VULKAN HARDWARE GPU COMPUTE BENCHMARK (Chained Single-Submit, 25 Trials: Median & IQR)\n");
     std::printf("  GPU Device : %s (Vulkan %u.%u.%u, timestampPeriod = %.2f ns)\n",
                 props.deviceName, VK_API_VERSION_MAJOR(props.apiVersion),
                 VK_API_VERSION_MINOR(props.apiVersion), VK_API_VERSION_PATCH(props.apiVersion),
                 ns_per_tick);
     std::printf("  SSBO Scale : %u vec4 elements (%.2f MB device-local VRAM per buffer)\n",
                 N, static_cast<double>(BYTES) / (1024.0 * 1024.0));
-    std::printf("==================================================================================\n\n");
+    std::printf("==========================================================================================\n\n");
 
-    // Pre-warm GPU to boost clock before timed suites
-    upload_inputs(0.0f);
-    (void)run_kernel(N, 0u, 64u, 20, 5);
-
-    // [1] Warp Divergence Sweep on 16.78M elements x 64 inner iterations (1,073.74M ops)
-    std::printf("[1] Coquaternion Light-Cone Inversion (16.78M threads x 64 steps = 1.074 Ginvs):\n");
-    for (float p : {0.00f, 0.05f, 0.25f, 0.50f}) {
+    // [1A] Predicated Simple `if (|N|<eps)` vs. Dipolar (Compiler CSEL predication -> ~1.0x iso-clock parity!)
+    std::printf("[1A] Coquaternion Light-Cone Inv vs. Predicated Simple `if (|N|<eps)` (Interleaved, 1.074 Ginvs):\n");
+    for (float p : {0.00f, 0.25f, 0.50f}) {
         upload_inputs(p);
-        (void)run_kernel(N, 0u, 64u, 8, 2); // settle boost clock after host upload
-        auto st_guard = run_kernel(N, 1u, 64u);
-        auto st_dip   = run_kernel(N, 0u, 64u);
-        std::printf("  Near-null %2.0f%% | Guarded Warp-Div: %6.3f +- %.3f ms | Dipolar Branchless: %6.3f +- %.3f ms | Speedup: %.2fx (NaNs: %u, chk=%.2e)\n",
-                    p * 100.0f, st_guard.median_ms, st_guard.sd_ms, st_dip.median_ms, st_dip.sd_ms,
-                    st_guard.median_ms / st_dip.median_ms, st_dip.nan_count, st_dip.checksum);
+        auto pr = run_interleaved_pair(N, 1u, 0u, 64u, 24u, 25u);
+        std::printf("  Near-null %2.0f%% | Simple-If: %6.3f ms (IQR %.3f, min %.3f) | Dipolar: %6.3f ms (IQR %.3f, min %.3f) | Paired Speedup: %.2fx (IQR %.2f, NaNs: %u)\n",
+                    p * 100.0f,
+                    pr.base.median_ms, pr.base.iqr_ms, pr.base.min_ms,
+                    pr.dip.median_ms, pr.dip.iqr_ms, pr.dip.min_ms,
+                    pr.med_ratio, pr.iqr_ratio, pr.dip.nan_count);
     }
 
-    // [2] 3D Rotor Blending: Transcendental SFU SLERP vs. Dipolar Zero-Trig Polish (16.78M x 64 = 1.074 Gblends)
+    // [1B] Multi-Regime SFU-Damped Guard (`atan`/`sqrt`) vs. Dipolar
+    std::printf("\n[1B] Coquaternion Light-Cone Inv vs. Multi-Regime SFU Guard (`atan`/`sqrt`, Interleaved, 1.074 Ginvs):\n");
+    for (float p : {0.00f, 0.05f, 0.25f, 0.50f}) {
+        upload_inputs(p);
+        auto pr = run_interleaved_pair(N, 8u, 0u, 64u, 24u, 25u);
+        std::printf("  Near-null %2.0f%% | SFU-Guard: %6.3f ms (IQR %.3f, min %.3f) | Dipolar: %6.3f ms (IQR %.3f, min %.3f) | Paired Speedup: %.2fx (IQR %.2f, NaNs: %u)\n",
+                    p * 100.0f,
+                    pr.base.median_ms, pr.base.iqr_ms, pr.base.min_ms,
+                    pr.dip.median_ms, pr.dip.iqr_ms, pr.dip.min_ms,
+                    pr.med_ratio, pr.iqr_ratio, pr.dip.nan_count);
+    }
+
+    // [2] 3D Skeletal Rotor Steps (16.78M threads x 64 steps = 1.074 Gblends)
     upload_inputs(0.0f);
-    (void)run_kernel(N, 3u, 64u, 8, 2);
-    auto st_slerp = run_kernel(N, 2u, 64u);
-    auto st_rotor = run_kernel(N, 3u, 64u);
-    std::printf("\n[2] 3D Skeletal Rotor Steps (16.78M threads x 64 steps = 1.074 Gblends):\n");
-    std::printf("  Transcendental SFU SLERP (acos/sin/rsqrt): %6.3f +- %.3f ms (%.2f Gblend/s)\n",
-                st_slerp.median_ms, st_slerp.sd_ms, (static_cast<double>(N) * 64.0 * 1e-6) / st_slerp.median_ms);
-    std::printf("  Dipolar Zero-Trig + 2x Newton Polish     : %6.3f +- %.3f ms (%.2f Gblend/s) -> %.2fx speedup (NaNs: %u)\n",
-                st_rotor.median_ms, st_rotor.sd_ms, (static_cast<double>(N) * 64.0 * 1e-6) / st_rotor.median_ms,
-                st_slerp.median_ms / st_rotor.median_ms, st_rotor.nan_count);
+    auto pr_rot = run_interleaved_pair(N, 2u, 3u, 64u, 24u, 25u);
+    std::printf("\n[2] 3D Skeletal Rotor Steps (Interleaved, 16.78M threads x 64 steps = 1.074 Gblends):\n");
+    std::printf("  Transcendental SFU SLERP (acos/sin/rsqrt): %6.3f ms (IQR %.3f, min %.3f) -> %.2f Gblend/s\n",
+                pr_rot.base.median_ms, pr_rot.base.iqr_ms, pr_rot.base.min_ms,
+                (static_cast<double>(N) * 64.0 * 1e-6) / pr_rot.base.median_ms);
+    std::printf("  Dipolar Zero-Trig + 2x Newton Polish     : %6.3f ms (IQR %.3f, min %.3f) -> %.2f Gblend/s | Paired Speedup: %.2fx (IQR %.2f, NaNs: %u)\n",
+                pr_rot.dip.median_ms, pr_rot.dip.iqr_ms, pr_rot.dip.min_ms,
+                (static_cast<double>(N) * 64.0 * 1e-6) / pr_rot.dip.median_ms,
+                pr_rot.med_ratio, pr_rot.iqr_ratio, pr_rot.dip.nan_count);
 
-    // [3] Planetary 6DoF Encoding: Trig+Sqrt Dual Quat vs. Zero-Trig S3xS3 Octonion Bi-Rotor (16.78M x 64 = 1.074 Gposes)
-    auto st_dq    = run_kernel(N, 6u, 64u);
-    auto st_6dof  = run_kernel(N, 7u, 64u);
-    std::printf("\n[3] Planetary 6DoF Pose Encoding (16.78M threads x 64 steps = 1.074 Gposes):\n");
-    std::printf("  Proper Trig+Sqrt Dual Quat SE(3)         : %6.3f +- %.3f ms (%.2f Gpose/s)\n",
-                st_dq.median_ms, st_dq.sd_ms, (static_cast<double>(N) * 64.0 * 1e-6) / st_dq.median_ms);
-    std::printf("  Zero-Trig S3xS3 subset S7 Bi-Rotor       : %6.3f +- %.3f ms (%.2f Gpose/s) -> %.2fx speedup (NaNs: %u)\n",
-                st_6dof.median_ms, st_6dof.sd_ms, (static_cast<double>(N) * 64.0 * 1e-6) / st_6dof.median_ms,
-                st_dq.median_ms / st_6dof.median_ms, st_6dof.nan_count);
+    // [3] Planetary 6DoF Pose Encoding (16.78M threads x 64 steps = 1.074 Gposes)
+    auto pr_6dof = run_interleaved_pair(N, 6u, 7u, 64u, 24u, 25u);
+    std::printf("\n[3] Planetary 6DoF Pose Encoding (Interleaved, 16.78M threads x 64 steps = 1.074 Gposes):\n");
+    std::printf("  Proper Trig+Sqrt Dual Quat SE(3)         : %6.3f ms (IQR %.3f, min %.3f) -> %.2f Gpose/s\n",
+                pr_6dof.base.median_ms, pr_6dof.base.iqr_ms, pr_6dof.base.min_ms,
+                (static_cast<double>(N) * 64.0 * 1e-6) / pr_6dof.base.median_ms);
+    std::printf("  Zero-Trig S3xS3 subset S7 Bi-Rotor       : %6.3f ms (IQR %.3f, min %.3f) -> %.2f Gpose/s | Paired Speedup: %.2fx (IQR %.2f, NaNs: %u)\n",
+                pr_6dof.dip.median_ms, pr_6dof.dip.iqr_ms, pr_6dof.dip.min_ms,
+                (static_cast<double>(N) * 64.0 * 1e-6) / pr_6dof.dip.median_ms,
+                pr_6dof.med_ratio, pr_6dof.iqr_ratio, pr_6dof.dip.nan_count);
 
-    // [4] 8D E8 Quantization on 4,194,304 8D vectors (exhaustive 240-root vs. O(8) Conway-Sloane)
-    const uint32_t N_E8 = 4u * 1024u * 1024u;
-    (void)run_kernel(N_E8, 5u, 1u, 12, 2);
-    auto st_lut = run_kernel(N_E8, 4u, 1u);
-    auto st_e8  = run_kernel(N_E8, 5u, 1u);
-    std::printf("\n[4] 8D E8 Lattice Quantization (%u 8D vectors on GPU):\n", N_E8);
-    std::printf("  240-Root Shell Search  : %6.3f +- %.3f ms (%.2f Gvec/s)\n",
-                st_lut.median_ms, st_lut.sd_ms, (static_cast<double>(N_E8) * 1e-6) / st_lut.median_ms);
-    std::printf("  Dipolar O(8) Coset E8  : %6.3f +- %.3f ms (%.2f Gvec/s) -> %.2fx speedup (NaNs: %u)\n",
-                st_e8.median_ms, st_e8.sd_ms, (static_cast<double>(N_E8) * 1e-6) / st_e8.median_ms,
-                st_lut.median_ms / st_e8.median_ms, st_e8.nan_count);
+    // [4] 8D E8 Lattice Quantization (16,777,216 8D vectors x 4 steps = 67.11M quantizations -> >1.2 ms in P0 boost!)
+    const uint32_t N_E8 = N;
+    auto pr_e8 = run_interleaved_pair(N_E8, 4u, 5u, 1u, 12u, 25u);
+    std::printf("\n[4] 8D E8 Lattice Quantization (Interleaved, %u 8D vectors on GPU):\n", N_E8);
+    std::printf("  240-Root Shell Search                    : %6.3f ms (IQR %.3f, min %.3f) -> %.2f Gvec/s\n",
+                pr_e8.base.median_ms, pr_e8.base.iqr_ms, pr_e8.base.min_ms,
+                (static_cast<double>(N_E8) * 1e-6) / pr_e8.base.median_ms);
+    std::printf("  Table-Free O(8) Conway-Sloane Coset E8   : %6.3f ms (IQR %.3f, min %.3f) -> %.2f Gvec/s | Paired Speedup: %.2fx (IQR %.2f, NaNs: %u)\n",
+                pr_e8.dip.median_ms, pr_e8.dip.iqr_ms, pr_e8.dip.min_ms,
+                (static_cast<double>(N_E8) * 1e-6) / pr_e8.dip.median_ms,
+                pr_e8.med_ratio, pr_e8.iqr_ratio, pr_e8.dip.nan_count);
 
     vkDestroyQueryPool(dev, qpool, nullptr);
     vkDestroyCommandPool(dev, cmdpool, nullptr);

@@ -3,7 +3,7 @@ layout(local_size_x = 256) in;
 
 layout(push_constant) uniform Push {
     uint count;
-    uint mode;   // 0: Dipolar FMA inv, 1: Multi-regime guarded inv, 2: Transcendental SLERP, 3: Dipolar zero-trig rotor, 4: E8 240-root LUT, 5: Dipolar O(8) E8, 6: Proper unit-qr Dual Quat 6DoF, 7: Dipolar S3xS3 6DoF bi-rotor
+    uint mode;   // 0: Dipolar FMA inv, 1: Simple if-guarded inv, 2: Transcendental SLERP, 3: Dipolar zero-trig rotor, 4: E8 240-root LUT, 5: O(8) Conway-Sloane E8, 6: Trig+Sqrt Dual Quat 6DoF, 7: Dipolar S3xS3 6DoF, 8: Multi-regime atan/sqrt guarded inv
     uint iters;
     float eps2;
 } pc;
@@ -16,6 +16,7 @@ layout(std430, binding = 1) writeonly buffer OutBuf {
     vec4 data_out[];
 };
 
+// O(8) Conway-Sloane D8 projection using round() + discrete parity flip (uses round/select, 0 LUT memory)
 void quantize_d8_pair(vec4 a, vec4 b, out vec4 qa, out vec4 qb, out float dist2) {
     vec4 ra = round(a);
     vec4 rb = round(b);
@@ -59,14 +60,25 @@ void main() {
     vec4 acc = q;
 
     if (pc.mode == 0u) {
-        // [1B] Dipolar Branchless Coquaternion Light-Cone Inverse (single-pass SSBO or multi-step)
+        // [1C] Dipolar Branchless Coquaternion Light-Cone Inverse (pure FMA + RCP, 0 if, 0 SFU)
         for (uint k = 0u; k < pc.iters; ++k) {
             float N = (acc.w * acc.w + acc.x * acc.x) - (acc.y * acc.y + acc.z * acc.z);
             float s = N / fma(N, N, pc.eps2);
             acc = vec4(acc.x * s, acc.y * s, acc.z * s, acc.w * s) + q * 0.01;
         }
     } else if (pc.mode == 1u) {
-        // [1A] Multi-Regime Guarded Coquaternion Inverse (with atan/sqrt near-singular damping)
+        // [1A] Simple Predicated Guard `if (|N| < eps)` (compiler predicates via CSEL -> ~1.0x parity on SIMT!)
+        for (uint k = 0u; k < pc.iters; ++k) {
+            float N = (acc.w * acc.w + acc.x * acc.x) - (acc.y * acc.y + acc.z * acc.z);
+            if (abs(N) < 1e-5) {
+                acc = vec4(0.0) + q * 0.01;
+            } else {
+                float invN = 1.0 / N;
+                acc = vec4(acc.x * invN, acc.y * invN, acc.z * invN, acc.w * invN) + q * 0.01;
+            }
+        }
+    } else if (pc.mode == 8u) {
+        // [1B] Multi-Regime Smooth Damped Guard (`if/else` + `atan`/`sqrt` SFU transition near light-cone)
         for (uint k = 0u; k < pc.iters; ++k) {
             float N = (acc.w * acc.w + acc.x * acc.x) - (acc.y * acc.y + acc.z * acc.z);
             float aN = abs(N);
@@ -96,21 +108,19 @@ void main() {
             acc = acc * w0 + b * w1 + q * 1e-4;
         }
     } else if (pc.mode == 3u) {
-        // [2B] Dipolar Zero-Trig Chordal + Newton-Schulz Polish (pure FMA, 0 DIV, 0 SFU!)
-        // Once inputs lie near S^3, m = (1-t)*a + t*b has N1 in [0.5, 1.0], where 1x/2x Newton-Schulz
-        // c = 0.5*(3 - N) uses ZERO divisions and ZERO square roots!
+        // [2B] Dipolar Zero-Trig Chordal + 2x Newton-Schulz Polish (0 acos/sin, 0 DIV, 0 SQRT; sign-flip via copysign multiply)
         vec4 target = normalize(vec4(0.35, -0.45, 0.65, 0.50));
         for (uint k = 0u; k < pc.iters; ++k) {
             float d = dot(acc, target);
-            vec4 b = (d < 0.0) ? -target : target;
-            vec4 m = 0.65 * acc + 0.35 * b;
+            float sgn = uintBitsToFloat((floatBitsToUint(d) & 0x80000000u) | 0x3f800000u);
+            vec4 m = 0.65 * acc + (0.35 * sgn) * target;
             float N1 = dot(m, m);
             m *= 0.5 * (3.0 - N1);
             float N2 = dot(m, m);
             acc = m * (0.5 * (3.0 - N2)) + q * 1e-4;
         }
     } else if (pc.mode == 4u) {
-        // [3A] 240-Root E8 Shell Search
+        // [4A] 240-Root E8 Shell Search
         vec4 x0 = acc;
         vec4 x1 = acc.wzyx * 0.75 + vec4(0.15, -0.35, 0.45, -0.25);
         float bestDist = 1e30;
@@ -149,7 +159,7 @@ void main() {
         }
         acc = best0;
     } else if (pc.mode == 5u) {
-        // [3B] Table-Free O(8) Conway-Sloane E8 Coset Quantizer
+        // [4B] Table-Free O(8) Conway-Sloane E8 Coset Quantizer
         vec4 x0 = acc;
         vec4 x1 = acc.wzyx * 0.75 + vec4(0.15, -0.35, 0.45, -0.25);
         vec4 q0a, q0b, q1a, q1b;
@@ -160,7 +170,7 @@ void main() {
         q1b += vec4(0.5);
         acc = (d0 <= d1) ? vec4(q0a.xy, q0b.xy) : vec4(q1a.xy, q1b.xy);
     } else if (pc.mode == 6u) {
-        // [4A] Proper Unit-qr Trigonometric + Sqrt Dual-Quaternion 6DoF Encoding
+        // [3A] Proper Unit-qr Trigonometric + Sqrt Dual-Quaternion 6DoF Encoding
         for (uint k = 0u; k < pc.iters; ++k) {
             vec3 axis = acc.xyz;
             float angle = length(axis) + 1e-6;
@@ -170,7 +180,6 @@ void main() {
             vec4 qr = vec4(n * s, c);
             qr *= inversesqrt(dot(qr, qr));
             vec3 t = vec3(acc.w * 500.0, acc.x * 300.0, acc.y * -400.0);
-            // qd = 0.5 * t * qr
             vec4 qd = 0.5 * vec4(
                  t.x * qr.w + t.y * qr.z - t.z * qr.y,
                 -t.x * qr.z + t.y * qr.w + t.z * qr.x,
@@ -180,7 +189,7 @@ void main() {
             acc = qr + qd * 1e-5;
         }
     } else if (pc.mode == 7u) {
-        // [4B] Zero-Trig Compact S3 x S3 subset S7 Cayley Bi-Rotor 6DoF Encoding
+        // [3B] Zero-Trig Compact S3 x S3 subset S7 Cayley Bi-Rotor 6DoF Encoding (pure +, -, *, /)
         const float inv2L = 1.0 / 2000.0;
         const float invSqrt2 = 0.70710678;
         for (uint k = 0u; k < pc.iters; ++k) {

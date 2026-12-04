@@ -83,17 +83,19 @@ eliminates every branch (`0` warp divergence), guarantees **`0 NaN` / `0 Inf`**,
 
 ## 4. Hardware Vulkan 1.4 GPU Compute Benchmark & `200,009`-Input Edge-Case Suite
 
-### 4.1 Discrete GPU Hardware Benchmark (`NVIDIA GeForce RTX 5060 Ti`, `vkCmdWriteTimestamp`)
-`benchmarks/bench_vulkan_gpu_compute.cpp` + `benchmarks/dipolar_vulkan_bench.comp` measure physical SIMT GPU device execution latency (`VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT`, excluding PCIe host transfers, `25` timed trials after boost-clock warmup across `16,777,216` `vec4` threads = `256 MB` VRAM per SSBO):
+### 4.1 Discrete GPU Hardware Benchmark (`NVIDIA GeForce RTX 5060 Ti`, Interleaved `vkCmdWriteTimestamp`)
+`benchmarks/bench_vulkan_gpu_compute.cpp` + `benchmarks/dipolar_vulkan_bench.comp` record `24` warmup dispatches + **`25` interleaved `Baseline ↔ Dipolar` pairs** inside a single Vulkan command buffer (`16,777,216` `vec4` threads = `256 MB` VRAM per SSBO), separating **typical unlocked-DVFS paired medians (`[IQR]`)** from **steady P0-boost `min` (`~2.6 GHz`)**, and distinguishing **compiler-predicated simple `if` (`CSEL`, `1.00×–1.13×` SIMT parity)** from **multi-regime SFU-damped guards (`atan`/`sqrt`, `1.83×–3.24×` slowdown)**:
 
-| Vulkan 1.4 Compute Kernel (`RTX 5060 Ti`, `25`-Trial Median) | Conventional GPU Baseline | Baseline GPU Time | Dipolar GPU Kernel | GPU Speedup & Throughput |
-| :--- | :--- | ---: | ---: | :--- |
-| **Light-Cone Inv (`1.074G` ops, `0%` clean)** | Multi-Regime Guarded Warp | `2.824 ± 0.153 ms` | **`1.614 ± 0.036 ms`** | **`1.75×`** (**`665.3 Ginv/s`**, `0 NaN`) |
-| **Light-Cone Inv (`1.074G` ops, `25%` near-null)** | Multi-Regime Guarded Warp | `5.249 ± 0.210 ms` | **`1.621 ± 0.051 ms`** | **`3.24×`** (**`662.4 Ginv/s`**, `0` warp stalls) |
-| **Light-Cone Inv (`1.074G` ops, `50%` near-null)** | Multi-Regime Guarded Warp | `4.977 ± 0.111 ms` | **`1.628 ± 0.053 ms`** | **`3.06×`** (`< 0.9%` variance `0% → 50%`) |
-| **3D Skeletal Rotor Steps (`1.074G` blends)** | SFU `SLERP` (`acos`/`sin`/`rsqrt`) | `6.516 ms` (`164.8 G/s`) | **`3.628 ± 0.118 ms`** | **`1.80×`** (**`295.93 Gblend/s`**, `0 DIV/SQRT`) |
-| **Planetary 6DoF Bi-Rotor (`1.074G` poses)** | Trig+`sqrt` Dual Quat `SE(3)` | `5.235 ± 0.154 ms` | **`3.607 ± 0.081 ms`** | **`1.45×`** (**`297.71 Gpose/s`**, `0 NaN`) |
-| **8D $`E_8`$ Vector Quantizer (`4.194M` vecs)** | 240-Root Shell Search | `3.993 ms` (`1.05 Gvec/s`) | **`0.339 ± 0.004 ms`** | **`11.78×`** (**`12.37 Gvec/s`**, `-13.98%` MSE) |
+| Vulkan 1.4 Compute Kernel (`RTX 5060 Ti`, `25` Paired Trials) | GPU Baseline | Typical Paired Median (`[IQR]`) | P0-Boost Best Case (`Min` Ratio) | Throughput & Safety |
+| :--- | :--- | :---: | :---: | :--- |
+| **`[1A]` Light-Cone Inv vs. Simple `if` (`25%` null)** | Predicated `if (\|N\|<eps)` (`CSEL`) | **`1.13×`** (`1.809` vs. `1.605 ms`, `[IQR 0.01]`) | **`1.12×`** (`1.782` vs. `1.591 ms`; `1.00×–1.13×` across DVFS) | **`665 Ginv/s`**, smooth $`C^\infty`$, `0 NaN` |
+| **`[1B]` Light-Cone Inv vs. SFU Guard (`0%` clean)** | Multi-Regime `atan`/`sqrt` Guard | **`1.83×`** (`2.940` vs. `1.605 ms`, `[IQR 0.12]`) | **`1.83×`** (`2.939` vs. `1.604 ms`) | **`669 Ginv/s`**, `0` SFU stalls |
+| **`[1B]` Light-Cone Inv vs. SFU Guard (`25%` null)** | Multi-Regime `atan`/`sqrt` Guard | **`3.06×`** (`5.429` vs. `1.834 ms`, `[IQR 1.26]`) | **`3.24×`** (`5.226` vs. `1.613 ms`) | **`665 Ginv/s`** P0, `0 NaN` |
+| **`[2]` 3D Skeletal Rotor Steps (`1.074G` blends)** | SFU `SLERP` (`acos`/`sin`/`rsqrt`) | **`1.86×`** (`6.540` vs. `3.512 ms`, `[IQR 0.16]`) | **`1.82×`** (`6.358` vs. `3.500 ms`) | **`305.71 Gblend/s`**, `0 DIV/SQRT` |
+| **`[3]` Planetary 6DoF Bi-Rotor (`1.074G` poses)** | Trig+`sqrt` Dual Quat `SE(3)` | **`1.45×`** (`5.439` vs. `3.618 ms`, `[IQR 0.15]`) | **`1.45×`** (`5.233` vs. `3.606 ms`) | **`296.79 Gpose/s`**, `0 NaN` |
+| **`[4]` 8D $`E_8`$ Vector Quantizer (`16.78M` vecs)** | 240-Root Shell Search | **`11.68×`** (`15.91` vs. `1.349 ms`, `[IQR 5.91]`) | **`11.55×`** (`15.45` vs. `1.338 ms`) | **`12.44 Gvec/s`**, `-13.98%` MSE |
+
+> **Note on Windows WDDM DVFS:** Without Administrator clock locking (`nvidia-smi -lgc 2550,2550`), Windows WDDM power management may step between P0 (`~1.60 ms` inv) and P2 (`~2.71 ms` inv) across separate submissions; interleaving A/B inside one command buffer ensures fair paired medians while reporting both `[IQR]` and P0 `min`.
 
 ```bash
 # Reproduce on any Vulkan 1.2+ discrete or integrated GPU:
