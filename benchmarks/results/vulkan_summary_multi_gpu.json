@@ -1,0 +1,35 @@
+{
+  "clocks_locked": false,
+  "devices": [
+  {
+    "device": "NVIDIA GeForce RTX 5060 Ti",
+    "workloads": [
+      {"workload": "1A_simple_if_null_0pct", "base_med_ms": 1.8094, "dip_med_ms": 1.6025, "speedup_med": 1.1299, "speedup_p25": 1.1283, "speedup_p75": 1.1312, "speedup_iqr": 0.0029, "min_ratio": 1.1312, "nans": 0},
+      {"workload": "1A_simple_if_null_25pct", "base_med_ms": 1.8094, "dip_med_ms": 1.6087, "speedup_med": 1.1259, "speedup_p25": 1.1169, "speedup_p75": 1.1269, "speedup_iqr": 0.0100, "min_ratio": 1.1266, "nans": 0},
+      {"workload": "1A_simple_if_null_50pct", "base_med_ms": 2.7156, "dip_med_ms": 2.7167, "speedup_med": 0.9992, "speedup_p25": 0.9475, "speedup_p75": 1.0540, "speedup_iqr": 0.1065, "min_ratio": 1.0011, "nans": 0},
+      {"workload": "1B_sfu_guard_null_0pct", "base_med_ms": 2.9399, "dip_med_ms": 1.6067, "speedup_med": 1.8315, "speedup_p25": 1.8285, "speedup_p75": 1.8339, "speedup_iqr": 0.0054, "min_ratio": 1.8339, "nans": 0},
+      {"workload": "1B_sfu_guard_null_5pct", "base_med_ms": 4.9029, "dip_med_ms": 1.6108, "speedup_med": 3.0426, "speedup_p25": 2.7703, "speedup_p75": 3.0472, "speedup_iqr": 0.2769, "min_ratio": 3.0453, "nans": 0},
+      {"workload": "1B_sfu_guard_null_25pct", "base_med_ms": 5.3914, "dip_med_ms": 1.6200, "speedup_med": 3.3226, "speedup_p25": 3.2283, "speedup_p75": 3.6279, "speedup_iqr": 0.3995, "min_ratio": 3.2365, "nans": 0},
+      {"workload": "1B_sfu_guard_null_50pct", "base_med_ms": 5.2716, "dip_med_ms": 2.6614, "speedup_med": 2.0499, "speedup_p25": 1.8051, "speedup_p75": 3.1580, "speedup_iqr": 1.3530, "min_ratio": 3.1671, "nans": 0},
+      {"workload": "2_skeletal_rotor_blend", "base_med_ms": 6.5423, "dip_med_ms": 3.5123, "speedup_med": 1.8163, "speedup_p25": 1.7385, "speedup_p75": 1.9426, "speedup_iqr": 0.2041, "min_ratio": 1.8161, "nans": 0},
+      {"workload": "3_planetary_6dof_birotor", "base_med_ms": 5.3791, "dip_med_ms": 3.6188, "speedup_med": 1.4508, "speedup_p25": 1.3910, "speedup_p75": 1.6276, "speedup_iqr": 0.2366, "min_ratio": 1.4506, "nans": 0},
+      {"workload": "4_e8_lattice_quantization", "base_med_ms": 16.1679, "dip_med_ms": 1.3466, "speedup_med": 11.9970, "speedup_p25": 11.7096, "speedup_p75": 12.0305, "speedup_iqr": 0.3209, "min_ratio": 11.5248, "nans": 0}
+    ]
+  },
+  {
+    "device": "AMD Radeon(TM) Graphics",
+    "workloads": [
+      {"workload": "1A_simple_if_null_0pct", "base_med_ms": 3.9982, "dip_med_ms": 4.1664, "speedup_med": 0.9596, "speedup_p25": 0.9591, "speedup_p75": 0.9602, "speedup_iqr": 0.0011, "min_ratio": 0.9585, "nans": 0},
+      {"workload": "1A_simple_if_null_25pct", "base_med_ms": 3.9976, "dip_med_ms": 4.1682, "speedup_med": 0.9591, "speedup_p25": 0.9583, "speedup_p75": 0.9598, "speedup_iqr": 0.0014, "min_ratio": 0.9590, "nans": 0},
+      {"workload": "1A_simple_if_null_50pct", "base_med_ms": 3.9967, "dip_med_ms": 4.1699, "speedup_med": 0.9586, "speedup_p25": 0.9578, "speedup_p75": 0.9594, "speedup_iqr": 0.0016, "min_ratio": 0.9595, "nans": 0},
+      {"workload": "1B_sfu_guard_null_0pct", "base_med_ms": 3.6304, "dip_med_ms": 4.1835, "speedup_med": 0.8680, "speedup_p25": 0.8667, "speedup_p75": 0.8696, "speedup_iqr": 0.0029, "min_ratio": 0.8665, "nans": 0},
+      {"workload": "1B_sfu_guard_null_5pct", "base_med_ms": 9.3368, "dip_med_ms": 4.1674, "speedup_med": 2.2408, "speedup_p25": 2.2382, "speedup_p75": 2.2417, "speedup_iqr": 0.0036, "min_ratio": 2.2410, "nans": 0},
+      {"workload": "1B_sfu_guard_null_25pct", "base_med_ms": 10.7778, "dip_med_ms": 4.1660, "speedup_med": 2.5871, "speedup_p25": 2.5848, "speedup_p75": 2.5876, "speedup_iqr": 0.0029, "min_ratio": 2.5864, "nans": 0},
+      {"workload": "1B_sfu_guard_null_50pct", "base_med_ms": 10.7769, "dip_med_ms": 4.1708, "speedup_med": 2.5830, "speedup_p25": 2.5815, "speedup_p75": 2.5854, "speedup_iqr": 0.0040, "min_ratio": 2.5854, "nans": 0},
+      {"workload": "2_skeletal_rotor_blend", "base_med_ms": 17.0916, "dip_med_ms": 8.6514, "speedup_med": 1.9754, "speedup_p25": 1.9752, "speedup_p75": 1.9756, "speedup_iqr": 0.0005, "min_ratio": 1.9742, "nans": 0},
+      {"workload": "3_planetary_6dof_birotor", "base_med_ms": 13.0682, "dip_med_ms": 9.2413, "speedup_med": 1.4141, "speedup_p25": 1.4138, "speedup_p75": 1.4142, "speedup_iqr": 0.0004, "min_ratio": 1.4147, "nans": 0},
+      {"workload": "4_e8_lattice_quantization", "base_med_ms": 16.9932, "dip_med_ms": 0.7998, "speedup_med": 21.2457, "speedup_p25": 21.2237, "speedup_p75": 21.2968, "speedup_iqr": 0.0731, "min_ratio": 21.3275, "nans": 0}
+    ]
+  }
+  ]
+}

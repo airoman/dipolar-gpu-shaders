@@ -1,0 +1,30 @@
+name: GPU Shaders & Vulkan CSV Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-shaders-and-benchmarks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install glslang-tools & Python NumPy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y glslang-tools python3-numpy
+
+      - name: Compile Vulkan compute shaders to SPIR-V
+        run: |
+          glslangValidator -V shaders/glsl/dipolar_regularization.comp -o /tmp/dipolar_regularization.spv
+          glslangValidator -V benchmarks/dipolar_vulkan_bench.comp -o /tmp/dipolar_vulkan_bench.spv
+
+      - name: Audit multi-GPU 25-trial Vulkan CSV & JSON parity
+        run: python3 scripts/verify_vulkan_csv_results.py
+
+      - name: Run Python vectorized reference benchmark & accuracy check
+        run: python3 benchmarks/benchmark_gpu_primitives.py

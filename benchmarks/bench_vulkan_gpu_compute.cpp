@@ -1,17 +1,14 @@
 // ============================================================================
 // bench_vulkan_gpu_compute.cpp
-// Hardware Vulkan 1.2+ Compute Shader Benchmark with Chained Single-Submission
-// vkCmdWriteTimestamp + Pipeline Execution Barriers (Zero Host-Idle DVFS Drop!)
+// Hardware Vulkan 1.2+ Interleaved Compute Benchmark (Multi-GPU + CSV/JSON + Lock-Clocks)
 //
-// Why single-submission chained command buffers matter on Windows WDDM GPUs:
-// Submitting 1.6 ms dispatches one-by-one with `vkQueueWaitIdle` between every
-// trial introduces ~1 ms PCIe/OS round-trip idle gaps, allowing modern NVIDIA/AMD
-// boost governors (DVFS) to toggle between P0 (~2.6 GHz) and P2 (~1.35 GHz) mid-run
-// (producing bimodal ~1.6 ms vs ~2.7 ms clusters). Recording warmup + all 25 timed
-// dispatches back-to-back inside ONE command buffer separated by `VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT`
-// execution barriers keeps the GPU continuously occupied in its steady P0 state
-// without requiring Administrator `nvidia-smi -lgc` privileges, and reports
-// Median, Interquartile Range (IQR = P75 - P25), Min, and Max!
+// Features:
+//   - `--device <idx>` or `--all-devices`: run across discrete (NVIDIA) AND integrated (AMD) GPUs!
+//   - `--lock-clocks`: attempts `nvidia-smi -lgc 2550,2550` (restoring `-rgc` on exit),
+//     cleanly falling back to single-submission interleaved A/B mode if non-Administrator.
+//   - `--export-csv <path>` & `--export-json <path>`: writes all 25 per-trial paired
+//     timestamps (`base_ms`, `dip_ms`, `speedup`) so third parties can audit Median,
+//     [P25, P75] quartiles, IQR, and P0-Boost `Min Ratio` (`base_min / dip_min`) offline!
 // ============================================================================
 
 #include <vulkan/vulkan.h>
@@ -24,6 +21,7 @@
 #include <fstream>
 #include <numeric>
 #include <random>
+#include <string>
 #include <vector>
 
 #define VK_CHECK(call)                                                        \
@@ -41,6 +39,15 @@ struct PushConstants {
     uint32_t mode;
     uint32_t iters;
     float eps2;
+};
+
+struct TrialRecord {
+    std::string gpu_name;
+    std::string workload;
+    uint32_t trial_idx;
+    double base_ms;
+    double dip_ms;
+    double ratio;
 };
 
 static std::vector<uint32_t> load_spv(const char* path) {
@@ -87,34 +94,9 @@ static void create_buffer(VkDevice dev, VkPhysicalDevice pdev, VkDeviceSize size
     VK_CHECK(vkBindBufferMemory(dev, buf, mem, 0));
 }
 
-int main(int argc, char** argv) {
-    const char* spv_path = (argc > 1) ? argv[1] : "benchmarks/dipolar_vulkan_bench.spv";
-    auto spv = load_spv(spv_path);
-
-    VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};
-    app.pApplicationName = "DipolarVulkanComputeBench";
-    app.apiVersion = VK_API_VERSION_1_2;
-
-    VkInstanceCreateInfo ici{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
-    ici.pApplicationInfo = &app;
-    VkInstance instance = VK_NULL_HANDLE;
-    VK_CHECK(vkCreateInstance(&ici, nullptr, &instance));
-
-    uint32_t dev_count = 0;
-    VK_CHECK(vkEnumeratePhysicalDevices(instance, &dev_count, nullptr));
-    std::vector<VkPhysicalDevice> pdevs(dev_count);
-    VK_CHECK(vkEnumeratePhysicalDevices(instance, &dev_count, pdevs.data()));
-
-    VkPhysicalDevice pdev = pdevs[0];
-    for (auto d : pdevs) {
-        VkPhysicalDeviceProperties pr{};
-        vkGetPhysicalDeviceProperties(d, &pr);
-        if (pr.deviceType == VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU) {
-            pdev = d;
-            break;
-        }
-    }
-
+static void benchmark_device(VkPhysicalDevice pdev, const std::vector<uint32_t>& spv,
+                             bool is_igpu_scale, std::vector<TrialRecord>& all_records,
+                             std::string& json_summary, bool first_dev) {
     VkPhysicalDeviceProperties props{};
     vkGetPhysicalDeviceProperties(pdev, &props);
     const double ns_per_tick = static_cast<double>(props.limits.timestampPeriod);
@@ -147,8 +129,11 @@ int main(int argc, char** argv) {
     VkQueue queue = VK_NULL_HANDLE;
     vkGetDeviceQueue(dev, compute_qf, 0, &queue);
 
-    // 16,777,216 vec4 elements = 256.00 MB per buffer (device-local VRAM)
-    const uint32_t N = 16u * 1024u * 1024u;
+    // Discrete GPU: 16,777,216 vec4 (256 MB SSBO, x64 steps = 1.074G ops)
+    // Integrated GPU: 4,194,304 vec4 (64 MB SSBO, x16 steps = 67.11M ops to avoid WDDM 2s TDR timeout)
+    const uint32_t N = is_igpu_scale ? (4u * 1024u * 1024u) : (16u * 1024u * 1024u);
+    const uint32_t ITERS = is_igpu_scale ? 16u : 64u;
+    const uint32_t N_E8 = is_igpu_scale ? (1u * 1024u * 1024u) : N;
     const VkDeviceSize BYTES = static_cast<VkDeviceSize>(N) * sizeof(float) * 4u;
 
     VkBuffer stage_in, stage_out, dev_in, dev_out;
@@ -168,14 +153,8 @@ int main(int argc, char** argv) {
                   VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, dev_out, mem_dev_out);
 
     VkDescriptorSetLayoutBinding binds[2]{};
-    binds[0].binding = 0;
-    binds[0].descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
-    binds[0].descriptorCount = 1;
-    binds[0].stageFlags = VK_SHADER_STAGE_COMPUTE_BIT;
-    binds[1].binding = 1;
-    binds[1].descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
-    binds[1].descriptorCount = 1;
-    binds[1].stageFlags = VK_SHADER_STAGE_COMPUTE_BIT;
+    binds[0] = {0, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VK_SHADER_STAGE_COMPUTE_BIT, nullptr};
+    binds[1] = {1, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VK_SHADER_STAGE_COMPUTE_BIT, nullptr};
 
     VkDescriptorSetLayoutCreateInfo dslci{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
     dslci.bindingCount = 2;
@@ -183,11 +162,7 @@ int main(int argc, char** argv) {
     VkDescriptorSetLayout dsl = VK_NULL_HANDLE;
     VK_CHECK(vkCreateDescriptorSetLayout(dev, &dslci, nullptr, &dsl));
 
-    VkPushConstantRange pcr{};
-    pcr.stageFlags = VK_SHADER_STAGE_COMPUTE_BIT;
-    pcr.offset = 0;
-    pcr.size = sizeof(PushConstants);
-
+    VkPushConstantRange pcr{VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(PushConstants)};
     VkPipelineLayoutCreateInfo plci{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
     plci.setLayoutCount = 1;
     plci.pSetLayouts = &dsl;
@@ -209,7 +184,7 @@ int main(int argc, char** argv) {
     cpci.stage.pName = "main";
     cpci.layout = playout;
     VkPipeline pipeline = VK_NULL_HANDLE;
-    VK_CHECK(vkCreateComputePipelines(dev, VK_NULL_HANDLE, 1, cpci.stage.module ? &cpci : nullptr, nullptr, &pipeline));
+    VK_CHECK(vkCreateComputePipelines(dev, VK_NULL_HANDLE, 1, &cpci, nullptr, &pipeline));
 
     VkDescriptorPoolSize dps{VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 2};
     VkDescriptorPoolCreateInfo dpci{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};
@@ -226,14 +201,7 @@ int main(int argc, char** argv) {
     VkDescriptorSet dset = VK_NULL_HANDLE;
     VK_CHECK(vkAllocateDescriptorSets(dev, &dsai, &dset));
 
-    VkDescriptorBufferInfo dbi[2]{};
-    dbi[0].buffer = dev_in;
-    dbi[0].offset = 0;
-    dbi[0].range = BYTES;
-    dbi[1].buffer = dev_out;
-    dbi[1].offset = 0;
-    dbi[1].range = BYTES;
-
+    VkDescriptorBufferInfo dbi[2] = {{dev_in, 0, BYTES}, {dev_out, 0, BYTES}};
     VkWriteDescriptorSet wds[2]{};
     for (int i = 0; i < 2; ++i) {
         wds[i].sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
@@ -275,16 +243,10 @@ int main(int argc, char** argv) {
             float p = u01(rng);
             if (p < null_prob * 0.5f) {
                 float a = uval(rng), b = uval(rng);
-                ptr[4 * i + 0] = a;
-                ptr[4 * i + 1] = b;
-                ptr[4 * i + 2] = a;
-                ptr[4 * i + 3] = b + 1e-5f;
+                ptr[4 * i + 0] = a; ptr[4 * i + 1] = b; ptr[4 * i + 2] = a; ptr[4 * i + 3] = b + 1e-5f;
             } else if (p < null_prob) {
                 float a = uval(rng);
-                ptr[4 * i + 0] = a;
-                ptr[4 * i + 1] = 0.0f;
-                ptr[4 * i + 2] = std::sqrt(a * a - 2e-4f);
-                ptr[4 * i + 3] = 0.0f;
+                ptr[4 * i + 0] = a; ptr[4 * i + 1] = 0.0f; ptr[4 * i + 2] = std::sqrt(a * a - 2e-4f); ptr[4 * i + 3] = 0.0f;
             } else {
                 float sgn = (i & 1u) ? 1.0f : -1.0f;
                 ptr[4 * i + 0] = (sgn > 0) ? uval(rng) : 0.2f;
@@ -308,28 +270,29 @@ int main(int argc, char** argv) {
         VK_CHECK(vkQueueWaitIdle(queue));
     };
 
-    struct BenchStats {
-        double median_ms;
-        double iqr_ms;
-        double min_ms;
-        double max_ms;
-        uint32_t nan_count;
-        double checksum;
+    struct DistStats {
+        double med, p25, p75, iqr, min_v, max_v;
     };
-
     struct PairStats {
-        BenchStats base;
-        BenchStats dip;
-        double med_ratio;
-        double iqr_ratio;
+        DistStats base;
+        DistStats dip;
+        DistStats ratio;
         double min_ratio;
+        uint32_t nan_count;
     };
 
-    // Interleaved A/B single-submission command buffer:
-    // Alternates Baseline -> Dipolar inside the SAME command buffer for all `trials` pairs!
-    // Every pair (t) experiences the exact same instantaneous GPU DVFS clock state.
-    auto run_interleaved_pair = [&](uint32_t count_elems, uint32_t mode_base, uint32_t mode_dip,
-                                    uint32_t iters, uint32_t warmups = 24u, uint32_t trials = 25u) -> PairStats {
+    auto calc_dist = [](std::vector<double> v) -> DistStats {
+        std::sort(v.begin(), v.end());
+        size_t n = v.size();
+        double p25 = v[n / 4u];
+        double med = v[n / 2u];
+        double p75 = v[(3u * n) / 4u];
+        return {med, p25, p75, p75 - p25, v.front(), v.back()};
+    };
+
+    auto run_interleaved_pair = [&](const char* wname, uint32_t count_elems, uint32_t mode_base,
+                                    uint32_t mode_dip, uint32_t iters, uint32_t warmups = 24u,
+                                    uint32_t trials = 25u) -> PairStats {
         PushConstants pc_base{count_elems, mode_base, iters, 1e-10f};
         PushConstants pc_dip{count_elems, mode_dip, iters, 1e-10f};
         uint32_t groups = (count_elems + 255u) / 256u;
@@ -354,7 +317,6 @@ int main(int argc, char** argv) {
         }
 
         for (uint32_t t = 0; t < trials; ++t) {
-            // A: Baseline
             vkCmdPushConstants(cmd, playout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(pc_base), &pc_base);
             vkCmdWriteTimestamp(cmd, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, qpool, 4u * t + 0u);
             vkCmdDispatch(cmd, groups, 1, 1);
@@ -362,7 +324,6 @@ int main(int argc, char** argv) {
                                  VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, 0, 1, &mb, 0, nullptr, 0, nullptr);
             vkCmdWriteTimestamp(cmd, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, qpool, 4u * t + 1u);
 
-            // B: Dipolar (immediately adjacent at the exact same GPU P-state!)
             vkCmdPushConstants(cmd, playout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(pc_dip), &pc_dip);
             vkCmdWriteTimestamp(cmd, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, qpool, 4u * t + 2u);
             vkCmdDispatch(cmd, groups, 1, 1);
@@ -383,17 +344,14 @@ int main(int argc, char** argv) {
                                        ts.data(), sizeof(uint64_t),
                                        VK_QUERY_RESULT_64_BIT | VK_QUERY_RESULT_WAIT_BIT));
 
-        std::vector<double> tb(trials), td(trials), ratios(trials);
+        std::vector<double> tb(trials), td(trials), tr(trials);
         for (uint32_t t = 0; t < trials; ++t) {
             tb[t] = static_cast<double>(ts[4u * t + 1u] - ts[4u * t + 0u]) * ns_per_tick * 1e-6;
             td[t] = static_cast<double>(ts[4u * t + 3u] - ts[4u * t + 2u]) * ns_per_tick * 1e-6;
-            ratios[t] = tb[t] / td[t];
+            tr[t] = tb[t] / td[t];
+            all_records.push_back({props.deviceName, wname, t, tb[t], td[t], tr[t]});
         }
-        std::sort(tb.begin(), tb.end());
-        std::sort(td.begin(), td.end());
-        std::sort(ratios.begin(), ratios.end());
 
-        // Read back final Dipolar output to verify 0 NaN
         VkDeviceSize copy_bytes = static_cast<VkDeviceSize>(count_elems) * sizeof(float) * 4u;
         VK_CHECK(vkBeginCommandBuffer(cmd, &bi));
         VkBufferCopy cp{0, 0, copy_bytes};
@@ -405,89 +363,88 @@ int main(int argc, char** argv) {
         float* out_ptr = nullptr;
         VK_CHECK(vkMapMemory(dev, mem_stage_out, 0, copy_bytes, 0, reinterpret_cast<void**>(&out_ptr)));
         uint32_t nans = 0;
-        double csum = 0.0;
         for (uint32_t i = 0; i < count_elems * 4u; ++i) {
-            float v = out_ptr[i];
-            if (!std::isfinite(v)) ++nans;
-            else if ((i & 63u) == 0u) csum += v;
+            if (!std::isfinite(out_ptr[i])) ++nans;
         }
         vkUnmapMemory(dev, mem_stage_out);
 
-        BenchStats sb{tb[trials / 2u], tb[(3u * trials) / 4u] - tb[trials / 4u], tb.front(), tb.back(), 0u, 0.0};
-        BenchStats sd{td[trials / 2u], td[(3u * trials) / 4u] - td[trials / 4u], td.front(), td.back(), nans, csum};
-        double r_med = ratios[trials / 2u];
-        double r_iqr = ratios[(3u * trials) / 4u] - ratios[trials / 4u];
-        return {sb, sd, r_med, r_iqr, sb.min_ms / sd.min_ms};
+        DistStats sb = calc_dist(tb);
+        DistStats sd = calc_dist(td);
+        DistStats sr = calc_dist(tr);
+        return {sb, sd, sr, sb.min_v / sd.min_v, nans};
     };
 
-    std::printf("==========================================================================================\n");
-    std::printf("  VULKAN HARDWARE GPU COMPUTE BENCHMARK (Chained Single-Submit, 25 Trials: Median & IQR)\n");
-    std::printf("  GPU Device : %s (Vulkan %u.%u.%u, timestampPeriod = %.2f ns)\n",
+    const double total_ops_g = static_cast<double>(N) * static_cast<double>(ITERS) * 1e-9;
+    std::printf("\n====================================================================================================\n");
+    std::printf("  VULKAN GPU COMPUTE BENCHMARK — %s (Vulkan %u.%u.%u, tick = %.2f ns)\n",
                 props.deviceName, VK_API_VERSION_MAJOR(props.apiVersion),
-                VK_API_VERSION_MINOR(props.apiVersion), VK_API_VERSION_PATCH(props.apiVersion),
-                ns_per_tick);
-    std::printf("  SSBO Scale : %u vec4 elements (%.2f MB device-local VRAM per buffer)\n",
-                N, static_cast<double>(BYTES) / (1024.0 * 1024.0));
-    std::printf("==========================================================================================\n\n");
+                VK_API_VERSION_MINOR(props.apiVersion), VK_API_VERSION_PATCH(props.apiVersion), ns_per_tick);
+    std::printf("  Scale: %u vec4 threads (%.1f MB SSBO) x %u steps = %.3f Gops/dispatch (25 Interleaved Trials)\n",
+                N, static_cast<double>(BYTES) / (1024.0 * 1024.0), ITERS, total_ops_g);
+    std::printf("====================================================================================================\n");
 
-    // [1A] Predicated Simple `if (|N|<eps)` vs. Dipolar (Compiler CSEL predication -> ~1.0x iso-clock parity!)
-    std::printf("[1A] Coquaternion Light-Cone Inv vs. Predicated Simple `if (|N|<eps)` (Interleaved, 1.074 Ginvs):\n");
-    for (float p : {0.00f, 0.25f, 0.50f}) {
-        upload_inputs(p);
-        auto pr = run_interleaved_pair(N, 1u, 0u, 64u, 24u, 25u);
-        std::printf("  Near-null %2.0f%% | Simple-If: %6.3f ms (IQR %.3f, min %.3f) | Dipolar: %6.3f ms (IQR %.3f, min %.3f) | Paired Speedup: %.2fx (IQR %.2f, NaNs: %u)\n",
-                    p * 100.0f,
-                    pr.base.median_ms, pr.base.iqr_ms, pr.base.min_ms,
-                    pr.dip.median_ms, pr.dip.iqr_ms, pr.dip.min_ms,
-                    pr.med_ratio, pr.iqr_ratio, pr.dip.nan_count);
+    if (!first_dev) json_summary += ",\n";
+    json_summary += std::string("  {\n    \"device\": \"") + props.deviceName + "\",\n    \"workloads\": [\n";
+    bool first_w = true;
+    auto append_json = [&](const char* wn, const PairStats& p) {
+        if (!first_w) json_summary += ",\n";
+        first_w = false;
+        char buf[512];
+        std::snprintf(buf, sizeof(buf),
+                      "      {\"workload\": \"%s\", \"base_med_ms\": %.4f, \"dip_med_ms\": %.4f, "
+                      "\"speedup_med\": %.4f, \"speedup_p25\": %.4f, \"speedup_p75\": %.4f, "
+                      "\"speedup_iqr\": %.4f, \"min_ratio\": %.4f, \"nans\": %u}",
+                      wn, p.base.med, p.dip.med, p.ratio.med, p.ratio.p25, p.ratio.p75,
+                      p.ratio.iqr, p.min_ratio, p.nan_count);
+        json_summary += buf;
+    };
+
+    std::printf("[1A] Light-Cone Inv vs. Predicated Simple `if (|N|<eps)` (`CSEL`):\n");
+    for (int pct : {0, 25, 50}) {
+        char wn[64];
+        std::snprintf(wn, sizeof(wn), "1A_simple_if_null_%dpct", pct);
+        upload_inputs(pct * 0.01f);
+        auto pr = run_interleaved_pair(wn, N, 1u, 0u, ITERS, 24u, 25u);
+        append_json(wn, pr);
+        std::printf("  Null %2d%% | Base: %6.3f ms | Dip: %6.3f ms | Paired Med: %.2fx [P25-P75: %.2f-%.2fx, IQR %.2f] | MinRatio: %.2fx | NaNs: %u\n",
+                    pct, pr.base.med, pr.dip.med, pr.ratio.med, pr.ratio.p25, pr.ratio.p75, pr.ratio.iqr, pr.min_ratio, pr.nan_count);
     }
 
-    // [1B] Multi-Regime SFU-Damped Guard (`atan`/`sqrt`) vs. Dipolar
-    std::printf("\n[1B] Coquaternion Light-Cone Inv vs. Multi-Regime SFU Guard (`atan`/`sqrt`, Interleaved, 1.074 Ginvs):\n");
-    for (float p : {0.00f, 0.05f, 0.25f, 0.50f}) {
-        upload_inputs(p);
-        auto pr = run_interleaved_pair(N, 8u, 0u, 64u, 24u, 25u);
-        std::printf("  Near-null %2.0f%% | SFU-Guard: %6.3f ms (IQR %.3f, min %.3f) | Dipolar: %6.3f ms (IQR %.3f, min %.3f) | Paired Speedup: %.2fx (IQR %.2f, NaNs: %u)\n",
-                    p * 100.0f,
-                    pr.base.median_ms, pr.base.iqr_ms, pr.base.min_ms,
-                    pr.dip.median_ms, pr.dip.iqr_ms, pr.dip.min_ms,
-                    pr.med_ratio, pr.iqr_ratio, pr.dip.nan_count);
+    std::printf("\n[1B] Light-Cone Inv vs. Multi-Regime SFU Guard (`atan`/`sqrt`):\n");
+    for (int pct : {0, 5, 25, 50}) {
+        char wn[64];
+        std::snprintf(wn, sizeof(wn), "1B_sfu_guard_null_%dpct", pct);
+        upload_inputs(pct * 0.01f);
+        auto pr = run_interleaved_pair(wn, N, 8u, 0u, ITERS, 24u, 25u);
+        append_json(wn, pr);
+        std::printf("  Null %2d%% | Base: %6.3f ms | Dip: %6.3f ms | Paired Med: %.2fx [P25-P75: %.2f-%.2fx, IQR %.2f] | MinRatio: %.2fx | NaNs: %u\n",
+                    pct, pr.base.med, pr.dip.med, pr.ratio.med, pr.ratio.p25, pr.ratio.p75, pr.ratio.iqr, pr.min_ratio, pr.nan_count);
     }
 
-    // [2] 3D Skeletal Rotor Steps (16.78M threads x 64 steps = 1.074 Gblends)
     upload_inputs(0.0f);
-    auto pr_rot = run_interleaved_pair(N, 2u, 3u, 64u, 24u, 25u);
-    std::printf("\n[2] 3D Skeletal Rotor Steps (Interleaved, 16.78M threads x 64 steps = 1.074 Gblends):\n");
-    std::printf("  Transcendental SFU SLERP (acos/sin/rsqrt): %6.3f ms (IQR %.3f, min %.3f) -> %.2f Gblend/s\n",
-                pr_rot.base.median_ms, pr_rot.base.iqr_ms, pr_rot.base.min_ms,
-                (static_cast<double>(N) * 64.0 * 1e-6) / pr_rot.base.median_ms);
-    std::printf("  Dipolar Zero-Trig + 2x Newton Polish     : %6.3f ms (IQR %.3f, min %.3f) -> %.2f Gblend/s | Paired Speedup: %.2fx (IQR %.2f, NaNs: %u)\n",
-                pr_rot.dip.median_ms, pr_rot.dip.iqr_ms, pr_rot.dip.min_ms,
-                (static_cast<double>(N) * 64.0 * 1e-6) / pr_rot.dip.median_ms,
-                pr_rot.med_ratio, pr_rot.iqr_ratio, pr_rot.dip.nan_count);
+    auto pr_rot = run_interleaved_pair("2_skeletal_rotor_blend", N, 2u, 3u, ITERS, 24u, 25u);
+    append_json("2_skeletal_rotor_blend", pr_rot);
+    std::printf("\n[2] 3D Skeletal Rotor Blend (SFU SLERP vs. Zero-Trig + 2x Newton Polish):\n");
+    std::printf("  SLERP: %6.3f ms | Dipolar: %6.3f ms (%.2f Gblend/s) | Paired Med: %.2fx [P25-P75: %.2f-%.2fx, IQR %.2f] | MinRatio: %.2fx | NaNs: %u\n",
+                pr_rot.base.med, pr_rot.dip.med, (total_ops_g * 1e3) / pr_rot.dip.med,
+                pr_rot.ratio.med, pr_rot.ratio.p25, pr_rot.ratio.p75, pr_rot.ratio.iqr, pr_rot.min_ratio, pr_rot.nan_count);
 
-    // [3] Planetary 6DoF Pose Encoding (16.78M threads x 64 steps = 1.074 Gposes)
-    auto pr_6dof = run_interleaved_pair(N, 6u, 7u, 64u, 24u, 25u);
-    std::printf("\n[3] Planetary 6DoF Pose Encoding (Interleaved, 16.78M threads x 64 steps = 1.074 Gposes):\n");
-    std::printf("  Proper Trig+Sqrt Dual Quat SE(3)         : %6.3f ms (IQR %.3f, min %.3f) -> %.2f Gpose/s\n",
-                pr_6dof.base.median_ms, pr_6dof.base.iqr_ms, pr_6dof.base.min_ms,
-                (static_cast<double>(N) * 64.0 * 1e-6) / pr_6dof.base.median_ms);
-    std::printf("  Zero-Trig S3xS3 subset S7 Bi-Rotor       : %6.3f ms (IQR %.3f, min %.3f) -> %.2f Gpose/s | Paired Speedup: %.2fx (IQR %.2f, NaNs: %u)\n",
-                pr_6dof.dip.median_ms, pr_6dof.dip.iqr_ms, pr_6dof.dip.min_ms,
-                (static_cast<double>(N) * 64.0 * 1e-6) / pr_6dof.dip.median_ms,
-                pr_6dof.med_ratio, pr_6dof.iqr_ratio, pr_6dof.dip.nan_count);
+    auto pr_6dof = run_interleaved_pair("3_planetary_6dof_birotor", N, 6u, 7u, ITERS, 24u, 25u);
+    append_json("3_planetary_6dof_birotor", pr_6dof);
+    std::printf("\n[3] Planetary 6DoF Pose Encoding (Trig+Sqrt Dual Quat vs. Zero-Trig S3xS3 Bi-Rotor):\n");
+    std::printf("  DualQuat: %6.3f ms | Dipolar: %6.3f ms (%.2f Gpose/s) | Paired Med: %.2fx [P25-P75: %.2f-%.2fx, IQR %.2f] | MinRatio: %.2fx | NaNs: %u\n",
+                pr_6dof.base.med, pr_6dof.dip.med, (total_ops_g * 1e3) / pr_6dof.dip.med,
+                pr_6dof.ratio.med, pr_6dof.ratio.p25, pr_6dof.ratio.p75, pr_6dof.ratio.iqr, pr_6dof.min_ratio, pr_6dof.nan_count);
 
-    // [4] 8D E8 Lattice Quantization (16,777,216 8D vectors x 4 steps = 67.11M quantizations -> >1.2 ms in P0 boost!)
-    const uint32_t N_E8 = N;
-    auto pr_e8 = run_interleaved_pair(N_E8, 4u, 5u, 1u, 12u, 25u);
-    std::printf("\n[4] 8D E8 Lattice Quantization (Interleaved, %u 8D vectors on GPU):\n", N_E8);
-    std::printf("  240-Root Shell Search                    : %6.3f ms (IQR %.3f, min %.3f) -> %.2f Gvec/s\n",
-                pr_e8.base.median_ms, pr_e8.base.iqr_ms, pr_e8.base.min_ms,
-                (static_cast<double>(N_E8) * 1e-6) / pr_e8.base.median_ms);
-    std::printf("  Table-Free O(8) Conway-Sloane Coset E8   : %6.3f ms (IQR %.3f, min %.3f) -> %.2f Gvec/s | Paired Speedup: %.2fx (IQR %.2f, NaNs: %u)\n",
-                pr_e8.dip.median_ms, pr_e8.dip.iqr_ms, pr_e8.dip.min_ms,
-                (static_cast<double>(N_E8) * 1e-6) / pr_e8.dip.median_ms,
-                pr_e8.med_ratio, pr_e8.iqr_ratio, pr_e8.dip.nan_count);
+    // [4] 8D E8 Lattice Quantization (iters = 1u: single-pass quantization over N_E8 8D vectors)
+    auto pr_e8 = run_interleaved_pair("4_e8_lattice_quantization", N_E8, 4u, 5u, 1u, 24u, 25u);
+    append_json("4_e8_lattice_quantization", pr_e8);
+    std::printf("\n[4] 8D E8 Lattice Quantization (%u 8D vectors, 1 pass per vector):\n", N_E8);
+    std::printf("  240-Root: %6.3f ms | O(8) E8: %6.3f ms (%.2f Gvec/s) | Paired Med: %.2fx [P25-P75: %.2f-%.2fx, IQR %.2f] | MinRatio: %.2fx | NaNs: %u\n",
+                pr_e8.base.med, pr_e8.dip.med, (static_cast<double>(N_E8) * 1e-6) / pr_e8.dip.med,
+                pr_e8.ratio.med, pr_e8.ratio.p25, pr_e8.ratio.p75, pr_e8.ratio.iqr, pr_e8.min_ratio, pr_e8.nan_count);
+
+    json_summary += "\n    ]\n  }";
 
     vkDestroyQueryPool(dev, qpool, nullptr);
     vkDestroyCommandPool(dev, cmdpool, nullptr);
@@ -505,6 +462,103 @@ int main(int argc, char** argv) {
     vkDestroyBuffer(dev, dev_out, nullptr);
     vkFreeMemory(dev, mem_dev_out, nullptr);
     vkDestroyDevice(dev, nullptr);
+}
+
+int main(int argc, char** argv) {
+    const char* spv_path = "benchmarks/dipolar_vulkan_bench.spv";
+    const char* csv_path = nullptr;
+    const char* json_path = nullptr;
+    bool all_devices = false;
+    bool lock_clocks = false;
+    int target_dev = -1;
+
+    for (int i = 1; i < argc; ++i) {
+        if (std::strcmp(argv[i], "--all-devices") == 0) all_devices = true;
+        else if (std::strcmp(argv[i], "--lock-clocks") == 0) lock_clocks = true;
+        else if (std::strcmp(argv[i], "--device") == 0 && i + 1 < argc) target_dev = std::atoi(argv[++i]);
+        else if (std::strcmp(argv[i], "--export-csv") == 0 && i + 1 < argc) csv_path = argv[++i];
+        else if (std::strcmp(argv[i], "--export-json") == 0 && i + 1 < argc) json_path = argv[++i];
+        else if (argv[i][0] != '-') spv_path = argv[i];
+    }
+
+    bool clocks_locked = false;
+    if (lock_clocks) {
+        int rc = std::system("nvidia-smi -lgc 2550,2550 >nul 2>&1");
+        if (rc == 0) {
+            clocks_locked = true;
+            std::printf("[INFO] Locked NVIDIA GPU clocks to 2550 MHz via `nvidia-smi -lgc`.\n");
+        } else {
+            std::printf("[INFO] `nvidia-smi -lgc` requires Administrator privileges (rc=%d); falling back cleanly to interleaved single-command-buffer pairing.\n", rc);
+        }
+    }
+
+    auto spv = load_spv(spv_path);
+
+    VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};
+    app.pApplicationName = "DipolarVulkanComputeBench";
+    app.apiVersion = VK_API_VERSION_1_2;
+    VkInstanceCreateInfo ici{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
+    ici.pApplicationInfo = &app;
+    VkInstance instance = VK_NULL_HANDLE;
+    VK_CHECK(vkCreateInstance(&ici, nullptr, &instance));
+
+    uint32_t dev_count = 0;
+    VK_CHECK(vkEnumeratePhysicalDevices(instance, &dev_count, nullptr));
+    std::vector<VkPhysicalDevice> pdevs(dev_count);
+    VK_CHECK(vkEnumeratePhysicalDevices(instance, &dev_count, pdevs.data()));
+
+    std::vector<TrialRecord> all_records;
+    std::string json_summary = "{\n  \"clocks_locked\": " + std::string(clocks_locked ? "true" : "false") + ",\n  \"devices\": [\n";
+
+    if (all_devices) {
+        for (uint32_t idx = 0; idx < dev_count; ++idx) {
+            VkPhysicalDeviceProperties pr{};
+            vkGetPhysicalDeviceProperties(pdevs[idx], &pr);
+            bool is_igpu = (pr.deviceType != VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU);
+            benchmark_device(pdevs[idx], spv, is_igpu, all_records, json_summary, idx == 0);
+        }
+    } else {
+        VkPhysicalDevice chosen = pdevs[0];
+        if (target_dev >= 0 && static_cast<uint32_t>(target_dev) < dev_count) {
+            chosen = pdevs[target_dev];
+        } else {
+            for (auto d : pdevs) {
+                VkPhysicalDeviceProperties pr{};
+                vkGetPhysicalDeviceProperties(d, &pr);
+                if (pr.deviceType == VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU) {
+                    chosen = d;
+                    break;
+                }
+            }
+        }
+        VkPhysicalDeviceProperties pr{};
+        vkGetPhysicalDeviceProperties(chosen, &pr);
+        bool is_igpu = (pr.deviceType != VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU);
+        benchmark_device(chosen, spv, is_igpu, all_records, json_summary, true);
+    }
+
+    json_summary += "\n  ]\n}\n";
+
+    if (csv_path) {
+        std::ofstream cf(csv_path);
+        cf << "gpu_device,workload,trial,baseline_ms,dipolar_ms,paired_speedup\n";
+        for (const auto& r : all_records) {
+            cf << "\"" << r.gpu_name << "\"," << r.workload << "," << r.trial_idx << ","
+               << r.base_ms << "," << r.dip_ms << "," << r.ratio << "\n";
+        }
+        std::printf("\n[EXPORT] Wrote %zu raw trial rows to %s\n", all_records.size(), csv_path);
+    }
+    if (json_path) {
+        std::ofstream jf(json_path);
+        jf << json_summary;
+        std::printf("[EXPORT] Wrote summary JSON to %s\n", json_path);
+    }
+
+    if (clocks_locked) {
+        (void)std::system("nvidia-smi -rgc >nul 2>&1");
+        std::printf("[INFO] Restored default NVIDIA DVFS clocks (`nvidia-smi -rgc`).\n");
+    }
+
     vkDestroyInstance(instance, nullptr);
     return 0;
 }
