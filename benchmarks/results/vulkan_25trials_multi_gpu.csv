@@ -1,501 +1,501 @@
-gpu_device,workload,trial,baseline_ms,dipolar_ms,paired_speedup
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,0,1.80954,1.60154,1.12988
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,1,1.80938,1.60048,1.13052
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,2,1.80938,1.60054,1.13048
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,3,2.68595,1.85856,1.44518
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,4,1.81043,1.60048,1.13118
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,5,1.80938,1.60048,1.13052
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,6,1.81043,1.60048,1.13118
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,7,1.80938,2.59072,0.698407
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,8,1.96298,1.6015,1.22571
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,9,1.80938,1.60048,1.13052
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,10,1.80941,1.59949,1.13124
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,11,1.80938,1.60048,1.13052
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,12,2.75146,1.60154,1.71801
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,13,1.81043,1.60256,1.12971
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,14,1.80941,1.60253,1.1291
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,15,1.80938,1.60154,1.12978
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,16,1.80941,1.91178,0.946454
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,17,2.2528,2.17597,1.03531
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,18,1.8104,1.60253,1.12972
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,19,1.80944,1.60253,1.12912
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,20,1.81043,1.60458,1.12829
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,21,2.2057,1.63222,1.35134
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,22,1.81043,1.60662,1.12685
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,23,1.80941,1.60867,1.12478
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_0pct,24,1.80938,1.60768,1.12546
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,0,1.80544,1.60358,1.12588
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,1,1.80941,1.60666,1.1262
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,2,1.80941,2.39411,0.755774
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,3,1.81248,1.60563,1.12883
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,4,1.80941,1.60253,1.1291
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,5,1.80941,1.60256,1.12907
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,6,1.80941,1.60563,1.12691
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,7,2.65318,1.60768,1.65032
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,8,1.81043,1.6087,1.1254
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,9,1.80941,1.60666,1.1262
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,10,1.80941,1.60563,1.12691
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,11,1.80941,1.91181,0.946438
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,12,2.63578,1.60768,1.63949
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,13,1.80941,1.60563,1.12691
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,14,1.80941,1.60666,1.1262
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,15,1.80941,1.6128,1.1219
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,16,2.11149,2.03571,1.03722
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,17,1.81043,1.61587,1.12041
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,18,1.80941,1.61485,1.12048
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,19,1.80941,1.6169,1.11906
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,20,1.80941,1.61997,1.11694
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,21,2.59584,1.6384,1.58438
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,22,1.81453,1.63328,1.11097
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,23,1.81555,1.63123,1.11299
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_25pct,24,1.81555,1.63328,1.1116
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,0,2.8704,3.28598,0.873528
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,1,2.70749,2.70131,1.00229
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,2,2.69619,2.70845,0.995475
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,3,3.1887,2.7249,1.17021
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,4,2.71053,2.7095,1.00038
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,5,2.71565,2.72381,0.997004
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,6,2.84365,3.31981,0.85657
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,7,2.8375,2.6921,1.05401
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,8,2.69619,2.71869,0.991725
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,9,3.5103,2.84262,1.23488
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,10,2.70336,2.70438,0.999621
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,11,2.70845,2.95837,0.915521
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,12,3.23069,2.84058,1.13734
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,13,2.70131,2.69107,1.00381
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,14,2.69411,3.08429,0.873496
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,15,2.70029,2.70541,0.998107
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,16,2.71667,2.71155,1.00189
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,17,2.71565,2.87744,0.943772
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,18,3.13242,2.71667,1.15303
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,19,2.69926,2.70131,0.999242
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,20,2.7177,2.86822,0.947519
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,21,3.53894,2.70438,1.3086
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,22,2.70029,2.70438,0.998485
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,23,2.70234,2.86618,0.942837
-"NVIDIA GeForce RTX 5060 Ti",1A_simple_if_null_50pct,24,3.45088,2.7095,1.27362
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,0,2.94003,1.60461,1.83224
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,1,2.9399,1.60461,1.83216
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,2,3.63008,1.60563,2.26084
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,3,2.9399,1.60666,1.82983
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,4,2.9399,1.60461,1.83216
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,5,2.9399,1.792,1.64057
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,6,3.61677,1.60563,2.25255
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,7,2.93888,1.60256,1.83387
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,8,2.9399,1.60461,1.83216
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,9,3.3239,1.60358,2.0728
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,10,2.93888,1.60461,1.83153
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,11,2.9399,1.60666,1.82983
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,12,2.9399,1.77971,1.6519
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,13,3.41504,1.60563,2.12691
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,14,2.93888,1.60461,1.83153
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,15,2.9399,1.60666,1.82983
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,16,3.0976,1.87494,1.6521
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,17,3.07814,1.60768,1.91465
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,18,2.93888,1.60666,1.82919
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,19,2.9399,1.77254,1.65858
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,20,3.5799,1.77254,2.01964
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,21,2.9481,1.60973,1.83142
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,22,2.94707,1.78893,1.6474
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,23,3.10989,1.91795,1.62146
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_0pct,24,2.94707,1.61178,1.82846
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,0,5.05357,2.57229,1.96462
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,1,5.05754,1.6087,3.14386
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,2,4.89882,1.77149,2.76537
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,3,5.77024,1.60973,3.58461
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,4,4.90288,1.61075,3.04385
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,5,5.24902,1.77664,2.95447
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,6,4.90189,1.60867,3.04716
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,7,4.90086,1.78378,2.74747
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,8,5.51731,1.6097,3.42755
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,9,4.89984,1.61178,3.04003
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,10,5.79789,1.79094,3.23734
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,11,4.90189,1.61075,3.04323
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,12,5.05856,2.32035,2.18008
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,13,4.90189,1.61075,3.04323
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,14,4.90086,1.61075,3.04259
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,15,5.35142,1.60973,3.32443
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,16,4.89984,1.60867,3.04589
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,17,5.06061,2.10941,2.39907
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,18,4.89984,1.61075,3.04196
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,19,4.90189,1.76944,2.7703
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,20,5.68627,1.61075,3.5302
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,21,4.90086,1.6087,3.04647
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,22,5.31866,2.22822,2.38695
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,23,4.90086,1.61178,3.04066
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_5pct,24,5.05853,1.79818,2.81314
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,0,5.85843,1.61485,3.62785
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,1,5.2265,1.6169,3.23243
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,2,6.33549,1.61587,3.92079
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,3,5.22752,1.6169,3.23306
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,4,6.13581,1.62202,3.78283
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,5,5.2265,1.6169,3.23243
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,6,5.51322,1.62406,3.3947
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,7,5.39136,1.6169,3.33439
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,8,5.2265,1.61894,3.22834
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,9,6.00064,1.61587,3.71356
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,10,5.2265,1.61894,3.22834
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,11,6.05491,1.61997,3.73767
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,12,5.22854,1.61894,3.2296
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,13,5.2265,1.80634,2.89342
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,14,6.06003,1.61894,3.7432
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,15,5.2265,1.62099,3.22426
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,16,5.77946,1.61997,3.56764
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,17,5.2265,1.62099,3.22426
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,18,5.8665,1.62202,3.61679
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,19,5.55418,1.62202,3.42424
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,20,5.39136,2.60403,2.07039
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,21,5.39955,1.62509,3.32262
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,22,5.24186,1.81146,2.89373
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,23,5.95046,1.62611,3.65932
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_25pct,24,5.24186,1.62714,3.22152
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,0,5.29315,3.1959,1.65623
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,1,5.46813,2.66752,2.04989
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,2,5.30326,2.99827,1.76877
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,3,5.13024,2.67264,1.91954
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,4,5.30429,3.29728,1.60869
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,5,5.13024,2.65827,1.92992
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,6,5.13126,3.16211,1.62273
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,7,5.13021,2.66138,1.92765
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,8,5.12922,2.85594,1.79598
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,9,5.82758,2.65626,2.19391
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,10,5.13024,2.92352,1.75482
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,11,5.47021,2.67469,2.04518
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,12,5.13021,2.83546,1.80931
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,13,5.78352,2.67059,2.16563
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,14,5.12922,2.84157,1.80507
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,15,5.62589,1.61792,3.47723
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,16,5.12512,1.62099,3.16172
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,17,5.77638,1.78378,3.23829
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,18,5.12406,1.62202,3.15907
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,19,5.27667,1.91898,2.74973
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,20,5.27155,1.62099,3.25205
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,21,5.12512,1.77971,2.87975
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,22,5.75283,1.62714,3.53556
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,23,5.13843,1.6271,3.15802
-"NVIDIA GeForce RTX 5060 Ti",1B_sfu_guard_null_50pct,24,5.60435,1.79094,3.12927
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,0,6.35814,3.67104,1.73197
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,1,6.66726,3.50106,1.90436
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,2,6.36109,4.2025,1.51365
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,3,6.37542,3.51232,1.81516
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,4,6.82291,3.51232,1.94257
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,5,6.37645,3.66182,1.74133
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,6,7.15059,3.51232,2.03586
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,7,6.8864,3.51744,1.95779
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,8,6.37645,3.51232,1.81545
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,9,7.06253,3.51232,2.01079
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,10,6.37645,3.8912,1.63868
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,11,6.55053,3.51232,1.86501
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,12,7.13318,3.67411,1.94147
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,13,6.37747,3.73658,1.70677
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,14,6.68774,3.51232,1.90408
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,15,6.53005,4.16256,1.56876
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,16,6.37747,3.5113,1.81627
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,17,6.78093,3.5113,1.93118
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,18,6.3785,3.66899,1.73849
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,19,6.98163,3.51232,1.98776
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,20,7.3855,3.51597,2.10056
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,21,6.37645,3.51232,1.81545
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,22,7.2489,3.5113,2.06445
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,23,6.54234,3.79085,1.72582
-"NVIDIA GeForce RTX 5060 Ti",2_skeletal_rotor_blend,24,6.37645,3.5113,1.81598
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,0,5.23174,3.76112,1.39101
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,1,6.00784,3.76627,1.59517
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,2,5.23264,4.57318,1.1442
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,3,5.23366,3.60653,1.45116
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,4,5.37907,4.43699,1.21232
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,5,5.23469,3.60755,1.45104
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,6,5.66989,3.61574,1.56811
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,7,5.248,3.61776,1.45062
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,8,6.00576,3.61882,1.65959
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,9,5.24902,3.7847,1.3869
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,10,6.09792,3.61882,1.68506
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,11,5.24902,4.38067,1.19822
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,12,5.53984,3.61882,1.53084
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,13,5.44458,3.89734,1.397
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,14,5.25005,3.61882,1.45076
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,15,6.03443,3.61779,1.66799
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,16,5.24902,3.79085,1.38466
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,17,5.96582,3.61882,1.64856
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,18,5.25005,3.92397,1.33794
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,19,5.89005,3.61878,1.62763
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,20,5.41699,3.88608,1.39395
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,21,5.24902,3.61878,1.45049
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,22,6.02013,3.61882,1.66356
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,23,5.248,3.61882,1.4502
-"NVIDIA GeForce RTX 5060 Ti",3_planetary_6dof_birotor,24,6.25254,3.61779,1.72828
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,0,15.8988,1.47866,10.7522
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,1,16.4116,1.34656,12.1878
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,2,16.1751,1.34451,12.0305
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,3,15.4481,1.93536,7.98201
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,4,16.3062,1.34963,12.0819
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,5,16.1679,1.34963,11.9795
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,6,16.2068,1.34656,12.0357
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,7,16.3338,1.35066,12.0933
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,8,16.1772,1.34656,12.0137
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,9,16.1546,1.34656,11.997
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,10,15.7153,1.34246,11.7063
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,11,16.0471,1.34656,11.9171
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,12,16.2017,1.34349,12.0595
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,13,16.1608,1.34451,12.0198
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,14,15.7215,1.34042,11.7288
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,15,16.1423,1.34451,12.0061
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,16,16.386,1.34451,12.1874
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,17,16.1055,1.34349,11.9878
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,18,15.7317,1.34349,11.7096
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,19,16.0461,1.36806,11.729
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,20,16.169,1.5319,10.5548
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,21,15.9877,1.47251,10.8574
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,22,16.4321,2.13811,7.68534
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,23,16.1976,1.34758,12.0198
-"NVIDIA GeForce RTX 5060 Ti",4_e8_lattice_quantization,24,16.1731,1.34451,12.0289
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,0,3.99696,4.1674,0.959102
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,1,4.01484,4.1708,0.962607
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,2,3.99604,4.16648,0.959093
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,3,4.00036,4.16612,0.960212
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,4,3.9958,4.1656,0.959238
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,5,4.00188,4.16536,0.960752
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,6,3.9962,4.16608,0.959223
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,7,3.999,4.16692,0.959702
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,8,3.99624,4.166,0.959251
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,9,4.00596,4.16684,0.96139
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,10,3.99592,4.16636,0.959091
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,11,4.0018,4.1664,0.960493
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,12,3.98864,4.16116,0.95854
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,13,3.99608,4.16268,0.959978
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,14,4.00152,4.16512,0.960721
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,15,4.00044,4.16884,0.959605
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,16,3.99944,4.1666,0.959881
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,17,4.00536,4.16872,0.960813
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,18,3.9958,4.16604,0.959136
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,19,3.99848,4.16848,0.959218
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,20,3.99664,4.16496,0.959587
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,21,4.00108,4.17304,0.958793
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,22,3.9972,4.16508,0.959693
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,23,3.9982,4.17392,0.9579
-"AMD Radeon(TM) Graphics",1A_simple_if_null_0pct,24,3.99608,4.16704,0.958973
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,0,3.99224,4.17232,0.956839
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,1,3.99688,4.16936,0.958632
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,2,3.99356,4.1692,0.957872
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,3,3.994,4.16364,0.959257
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,4,3.99652,4.1682,0.958812
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,5,3.99704,4.17172,0.958128
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,6,3.9976,4.17692,0.957069
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,7,4.00172,4.17276,0.95901
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,8,3.9986,4.17656,0.957391
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,9,3.997,4.16636,0.959351
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,10,3.9956,4.16904,0.958398
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,11,3.99756,4.16528,0.959734
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,12,3.9984,4.1722,0.958343
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,13,3.99988,4.16628,0.96006
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,14,3.99652,4.16728,0.959024
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,15,4.00836,4.16576,0.962216
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,16,3.99688,4.17296,0.957805
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,17,4.00496,4.16796,0.960892
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,18,3.99708,4.16564,0.959536
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,19,4.00056,4.17004,0.959358
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,20,3.99708,4.16764,0.959075
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,21,4.00172,4.16344,0.961157
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,22,3.9994,4.167,0.959779
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,23,4.00384,4.17052,0.960034
-"AMD Radeon(TM) Graphics",1A_simple_if_null_25pct,24,3.99816,4.163,0.960404
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,0,4.005,4.1696,0.960524
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,1,4.00164,4.17472,0.958541
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,2,4.0016,4.16956,0.959718
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,3,3.998,4.182,0.956002
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,4,3.99396,4.16136,0.959773
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,5,3.99424,4.16716,0.958504
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,6,3.9958,4.16604,0.959136
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,7,3.99576,4.17656,0.956711
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,8,3.99632,4.17772,0.956579
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,9,4.00192,4.18092,0.957186
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,10,3.99576,4.16596,0.959145
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,11,3.9966,4.17756,0.956683
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,12,3.99932,4.16748,0.959649
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,13,3.9994,4.17476,0.957995
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,14,3.99284,4.1618,0.959402
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,15,4.01488,4.16888,0.96306
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,16,3.99456,4.16624,0.958793
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,17,3.99836,4.17124,0.958554
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,18,3.99376,4.16988,0.957764
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,19,4.00088,4.17988,0.957176
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,20,3.99868,4.17048,0.958806
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,21,3.9934,4.1682,0.958063
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,22,3.99592,4.16416,0.959598
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,23,3.99668,4.16988,0.958464
-"AMD Radeon(TM) Graphics",1A_simple_if_null_50pct,24,3.99724,4.17004,0.958562
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,0,3.62028,4.1716,0.86784
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,1,3.62836,4.20428,0.863016
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,2,3.62004,4.17088,0.867932
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,3,3.6216,4.19408,0.863503
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,4,3.62092,4.17056,0.86821
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,5,3.62248,4.17956,0.866713
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,6,3.62024,4.17136,0.86788
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,7,3.63264,4.1846,0.868097
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,8,3.6236,4.18348,0.866169
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,9,3.63804,4.18668,0.868956
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,10,3.6674,4.1788,0.87762
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,11,3.6256,4.17596,0.868208
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,12,3.65508,4.17712,0.875024
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,13,3.62576,4.19228,0.864866
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,14,3.64708,4.1868,0.87109
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,15,3.63096,4.18332,0.867961
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,16,3.64536,4.18368,0.871329
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,17,3.63456,4.18288,0.868913
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,18,3.6336,4.18596,0.868045
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,19,3.63888,4.18436,0.869638
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,20,3.63044,4.19772,0.86486
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,21,3.64128,4.17628,0.871896
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,22,3.6292,4.1868,0.86682
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,23,3.63392,4.17772,0.869833
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_0pct,24,3.6136,4.18672,0.86311
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,0,9.33196,4.1632,2.24154
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,1,9.33588,4.17328,2.23706
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,2,9.33376,4.16916,2.23876
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,3,9.33888,4.17384,2.23748
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,4,9.33488,4.16412,2.24174
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,5,9.33312,4.16412,2.24132
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,6,9.341,4.16952,2.24031
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,7,9.34268,4.16608,2.24256
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,8,9.33404,4.1704,2.23816
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,9,9.33752,4.16624,2.24123
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,10,9.33584,4.16592,2.241
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,11,9.33748,4.16516,2.24181
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,12,9.3386,4.16524,2.24203
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,13,9.34192,4.178,2.23598
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,14,9.33512,4.17076,2.23823
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,15,9.33544,4.1662,2.24076
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,16,9.34036,4.16784,2.24106
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,17,9.3436,4.16708,2.24224
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,18,9.34068,4.17444,2.23759
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,19,9.3368,4.17256,2.23767
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,20,9.34352,4.16552,2.24306
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,21,9.33808,4.16496,2.24206
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,22,9.33556,4.1752,2.23596
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,23,9.3328,4.1678,2.23926
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_5pct,24,9.32964,4.16736,2.23874
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,0,10.7812,4.16548,2.58823
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,1,10.7801,4.16524,2.58811
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,2,10.7794,4.16736,2.58663
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,3,10.7797,4.16288,2.58948
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,4,10.767,4.1656,2.58475
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,5,10.7712,4.17012,2.58294
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,6,10.7726,4.1756,2.57988
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,7,10.772,4.16928,2.58365
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,8,10.7758,4.164,2.58784
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,9,10.7736,4.16652,2.58576
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,10,10.779,4.1654,2.58774
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,11,10.7805,4.16616,2.58763
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,12,10.7814,4.17,2.58547
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,13,10.781,4.1668,2.58736
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,14,10.7799,4.16752,2.58664
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,15,10.7776,4.1716,2.58357
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,16,10.7773,4.17468,2.58159
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,17,10.7761,4.16564,2.5869
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,18,10.7762,4.16476,2.58747
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,19,10.7773,4.16496,2.58761
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,20,10.7775,4.16544,2.58736
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,21,10.7788,4.1654,2.58771
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,22,10.7789,4.16576,2.58749
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,23,10.7778,4.166,2.5871
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_25pct,24,10.779,4.17112,2.58419
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,0,10.7787,4.16604,2.58727
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,1,10.7782,4.16908,2.58526
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,2,10.7778,4.17264,2.58296
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,3,10.7771,4.19404,2.56962
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,4,10.7759,4.17432,2.58147
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,5,10.7737,4.17996,2.57746
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,6,10.7704,4.20676,2.56025
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,7,10.7733,4.16912,2.58408
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,8,10.7745,4.16588,2.58636
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,9,10.7718,4.17136,2.58231
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,10,10.7717,4.17052,2.58282
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,11,10.7782,4.17476,2.58176
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,12,10.7802,4.1708,2.58468
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,13,10.7782,4.17532,2.58141
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,14,10.7798,4.17916,2.57942
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,15,10.7766,4.16648,2.5865
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,16,10.7743,4.16576,2.58639
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,17,10.7773,4.16844,2.58545
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,18,10.7783,4.16884,2.58544
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,19,10.7768,4.16796,2.58563
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,20,10.7772,4.16796,2.58573
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,21,10.7769,4.16832,2.58543
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,22,10.7758,4.1736,2.5819
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,23,10.7762,4.17536,2.58091
-"AMD Radeon(TM) Graphics",1B_sfu_guard_null_50pct,24,10.7779,4.17412,2.58207
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,0,17.0969,8.65496,1.97539
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,1,17.0861,8.65052,1.97516
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,2,17.087,8.65008,1.97536
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,3,17.0846,8.64956,1.97519
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,4,17.096,8.6534,1.97564
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,5,17.093,8.65324,1.97533
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,6,17.0931,8.65092,1.97587
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,7,17.093,8.65236,1.97553
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,8,17.0928,8.65248,1.97548
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,9,17.0902,8.65124,1.97546
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,10,17.0981,8.64984,1.97669
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,11,17.0773,8.65044,1.97416
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,12,17.0724,8.65184,1.97327
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,13,17.0852,8.65032,1.9751
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,14,17.0941,8.65292,1.97553
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,15,17.0882,8.64812,1.97595
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,16,17.0886,8.6502,1.97552
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,17,17.0904,8.65652,1.97428
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,18,17.0848,8.6506,1.97498
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,19,17.0916,8.64784,1.9764
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,20,17.0898,8.65172,1.97531
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,21,17.0917,8.65528,1.97472
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,22,17.0954,8.6522,1.97585
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,23,17.0927,8.65144,1.9757
-"AMD Radeon(TM) Graphics",2_skeletal_rotor_blend,24,17.0938,8.65336,1.97539
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,0,13.0691,9.24084,1.41427
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,1,13.0682,9.2448,1.41358
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,2,13.0692,9.2412,1.41423
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,3,13.0668,9.24132,1.41395
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,4,13.0674,9.24164,1.41397
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,5,13.0617,9.23952,1.41368
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,6,13.0618,9.2358,1.41426
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,7,13.0575,9.2386,1.41336
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,8,13.0636,9.24156,1.41358
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,9,13.0696,9.24036,1.4144
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,10,13.0691,9.24536,1.41358
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,11,13.0682,9.24076,1.41419
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,12,13.0715,9.24248,1.41429
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,13,13.07,9.24308,1.41404
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,14,13.07,9.2426,1.41411
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,15,13.0717,9.24324,1.41419
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,16,13.0698,9.2424,1.41411
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,17,13.0699,9.24188,1.41421
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,18,13.0705,9.2396,1.41462
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,19,13.068,9.24232,1.41394
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,20,13.0677,9.22752,1.41616
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,21,13.0545,9.23472,1.41363
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,22,13.0589,9.23628,1.41387
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,23,13.0612,9.23844,1.41379
-"AMD Radeon(TM) Graphics",3_planetary_6dof_birotor,24,13.0695,9.24144,1.41423
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,0,16.9927,0.79712,21.3176
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,1,16.9886,0.80628,21.0704
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,2,16.998,0.79864,21.2837
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,3,16.9942,0.80036,21.2331
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,4,16.9981,0.79812,21.2977
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,5,16.9923,0.7998,21.2457
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,6,16.993,0.79656,21.333
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,7,16.9957,0.79804,21.2968
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,8,16.9941,0.7994,21.2585
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,9,16.992,0.79828,21.2858
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,10,16.9932,0.8016,21.1992
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,11,16.9952,0.82196,20.6765
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,12,16.999,0.79828,21.2945
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,13,16.9932,0.80012,21.2384
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,14,16.9925,0.80064,21.2237
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,15,16.9997,0.79788,21.3061
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,16,16.9958,0.80004,21.2437
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,17,16.9922,0.8018,21.1925
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,18,16.9922,0.79928,21.2593
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,19,16.9904,0.80008,21.2359
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,20,16.9932,0.80156,21.2002
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,21,16.9927,0.79684,21.3251
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,22,16.9959,0.80292,21.1676
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,23,16.9945,0.80068,21.2251
-"AMD Radeon(TM) Graphics",4_e8_lattice_quantization,24,16.9964,0.79804,21.2977
+gpu_device,gpu_type,workload,elements,iters,trial,baseline_ms,dipolar_ms,paired_speedup
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,0,1.81056,1.60256,1.12979
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,1,1.80941,1.60154,1.1298
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,2,1.80941,1.60051,1.13052
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,3,1.80941,1.76538,1.02494
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,4,2.49651,1.60154,1.55882
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,5,1.80941,1.60154,1.1298
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,6,1.80941,1.60253,1.1291
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,7,1.80941,1.60256,1.12907
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,8,1.9671,2.35827,0.834129
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,9,1.81043,1.60154,1.13043
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,10,1.80941,1.60048,1.13054
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,11,1.80941,1.60256,1.12907
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,12,1.80941,1.75002,1.03394
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,13,2.52314,1.60563,1.57143
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,14,1.8135,1.60563,1.12946
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,15,1.8135,1.6087,1.12731
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,16,1.81555,1.6087,1.12858
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,17,1.81555,2.27533,0.79793
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,18,1.81658,1.60973,1.1285
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,19,1.81555,1.61485,1.12429
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,20,1.81555,1.61894,1.12144
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,21,1.81555,1.61997,1.12073
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,22,1.95789,2.31629,0.84527
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,23,1.81658,1.62099,1.12066
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_0pct,16777216,64,24,1.81453,1.6169,1.12223
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,0,1.80954,1.60666,1.12627
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,1,1.80941,1.60461,1.12763
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,2,1.80941,1.60768,1.12548
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,3,2.10125,1.6087,1.30617
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,4,1.80941,1.60768,1.12548
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,5,1.80941,1.61075,1.12333
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,6,1.81555,1.6128,1.12571
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,7,1.8135,1.61587,1.12231
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,8,1.81555,1.79098,1.01372
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,9,1.81862,1.61587,1.12548
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,10,1.81555,1.61485,1.12429
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,11,1.81555,1.6169,1.12286
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,12,1.81555,1.792,1.01314
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,13,2.66138,1.62406,1.63871
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,14,1.81658,1.6169,1.1235
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,15,1.81555,1.6169,1.12286
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,16,1.81555,1.61792,1.12215
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,17,1.81555,2.35315,0.77154
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,18,1.81862,1.64147,1.10792
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,19,1.81658,1.63942,1.10806
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,20,1.8176,1.64147,1.1073
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,21,1.8176,1.64352,1.10592
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,22,2.53645,1.64659,1.54042
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,23,1.81862,1.65376,1.09969
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_25pct,16777216,64,24,1.8217,1.65581,1.10019
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,0,2.70144,2.89894,0.93187
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,1,3.06381,2.81907,1.08681
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,2,2.71258,2.71667,0.998492
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,3,2.72179,2.88768,0.942553
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,4,3.20102,2.69824,1.18634
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,5,2.69722,2.6921,1.0019
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,6,2.7136,3.16006,0.858717
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,7,3.00544,2.69517,1.11512
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,8,2.70643,2.7095,0.998866
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,9,2.70131,2.88154,0.937456
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,10,2.93888,2.83648,1.0361
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,11,2.69824,2.70234,0.998484
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,12,2.70848,2.86618,0.94498
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,13,2.83546,2.71053,1.04609
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,14,2.71155,2.71565,0.998492
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,15,2.70438,2.89997,0.932556
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,16,2.86208,2.95322,0.96914
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,17,2.70131,2.70848,0.997353
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,18,2.71155,2.88154,0.941009
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,19,2.74125,1.77869,1.54116
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,20,1.81043,1.6128,1.12254
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,21,1.81043,1.6128,1.12254
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,22,1.80941,1.61485,1.12048
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,23,1.96813,1.88314,1.04513
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1A_simple_if_null_50pct,16777216,64,24,1.97222,1.61382,1.22208
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,0,2.93901,1.76538,1.66481
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,1,3.78778,1.76947,2.14062
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,2,2.93888,1.60666,1.82919
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,3,2.93888,1.60563,1.83036
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,4,3.08736,2.48013,1.24484
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,5,3.08838,1.60768,1.92102
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,6,2.93888,1.6087,1.82686
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,7,3.11091,1.80429,1.72418
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,8,3.72634,1.61587,2.30608
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,9,2.94912,1.61485,1.82625
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,10,2.9481,1.6128,1.82794
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,11,3.97926,1.61587,2.46261
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,12,2.9481,1.61485,1.82562
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,13,2.9481,1.61485,1.82562
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,14,3.45395,1.61792,2.13481
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,15,3.44576,1.6169,2.1311
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,16,2.9481,1.6169,1.82331
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,17,2.9481,1.6169,1.82331
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,18,3.80723,1.77357,2.14665
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,19,2.94707,1.6169,1.82267
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,20,2.9481,1.6169,1.82331
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,21,3.09965,2.45862,1.26072
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,22,3.09453,1.61587,1.91508
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,23,2.94707,1.61587,1.82383
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_0pct,16777216,64,24,2.94707,1.82989,1.61052
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,0,4.90099,1.61075,3.04267
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,1,4.90291,1.81248,2.70508
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,2,5.48966,1.61075,3.40814
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,3,4.90189,1.61178,3.0413
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,4,5.4825,1.61178,3.40152
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,5,4.89882,1.61485,3.03361
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,6,5.0729,1.61382,3.1434
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,7,5.61254,1.6169,3.47118
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,8,4.90086,1.6128,3.03873
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,9,5.53472,1.61382,3.42957
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,10,4.91213,1.61587,3.03992
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,11,5.74259,1.61792,3.54937
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,12,4.9152,1.61894,3.03605
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,13,4.91725,1.61894,3.03732
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,14,5.51219,1.62099,3.40051
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,15,4.91725,1.61894,3.03732
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,16,5.08621,2.34598,2.16805
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,17,4.9152,1.61997,3.03413
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,18,4.91418,2.18419,2.24988
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,19,4.91418,1.62099,3.03159
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,20,4.9152,1.62099,3.03222
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,21,5.40058,1.61997,3.33375
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,22,4.91622,1.61894,3.03669
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,23,5.08518,1.80838,2.812
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_5pct,16777216,64,24,4.91418,1.62099,3.03159
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,0,5.22662,1.61894,3.22842
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,1,5.62074,1.6169,3.47625
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,2,5.22854,1.61894,3.2296
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,3,5.89517,1.63021,3.61621
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,4,5.23469,1.62509,3.22117
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,5,5.24288,1.79814,2.91572
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,6,5.86445,1.62509,3.6087
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,7,5.24288,1.62509,3.22621
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,8,5.6617,1.62304,3.48833
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,9,5.24288,1.62509,3.22621
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,10,5.6832,1.62611,3.49496
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,11,5.24288,1.62714,3.22215
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,12,5.24288,1.80429,2.90579
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,13,6.05696,1.62509,3.72716
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,14,5.24288,1.62714,3.22215
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,15,5.85216,1.62509,3.60113
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,16,5.24288,1.62918,3.2181
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,17,5.64531,1.63021,3.46294
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,18,5.24288,1.63328,3.21003
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,19,5.24288,1.80326,2.90744
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,20,5.63917,1.63123,3.457
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,21,5.24288,1.62918,3.2181
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,22,5.78458,1.62816,3.55283
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,23,5.24288,1.62714,3.22215
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_25pct,16777216,64,24,5.41491,2.1207,2.55336
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,0,5.12422,1.62099,3.16117
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,1,5.97709,1.62816,3.67107
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,2,5.13024,1.62509,3.1569
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,3,5.13843,1.62509,3.16194
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,4,5.81427,1.62816,3.57107
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,5,5.13843,1.62918,3.15399
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,6,5.71699,1.78278,3.20678
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,7,5.13946,1.62918,3.15462
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,8,5.50298,1.64557,3.34412
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,9,5.66579,1.64454,3.44521
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,10,5.13946,1.62816,3.1566
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,11,6.0368,1.64627,3.66695
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,12,5.13843,1.63123,3.15003
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,13,5.68934,1.81555,3.13367
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,14,5.13946,1.63123,3.15066
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,15,5.29715,1.66093,3.18927
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,16,5.95968,1.63123,3.65348
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,17,5.13843,1.62918,3.15399
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,18,5.8839,1.62816,3.61384
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,19,5.13843,1.63328,3.14608
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,20,5.76922,1.63021,3.53894
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,21,5.14048,1.63533,3.14339
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,22,5.13843,2.10944,2.43592
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,23,5.28282,1.63328,3.23448
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,1B_sfu_guard_null_50pct,16777216,64,24,5.13843,1.63328,3.14608
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,0,6.54451,3.5113,1.86385
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,1,6.37645,4.00179,1.5934
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,2,6.5239,3.51232,1.85743
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,3,6.78195,3.5113,1.93147
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,4,6.37645,3.68128,1.73213
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,5,6.37747,3.51232,1.81574
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,6,6.5495,3.51232,1.86472
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,7,6.37645,3.51232,1.81545
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,8,6.8608,3.5113,1.95392
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,9,6.37645,3.91475,1.62883
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,10,6.37747,3.67718,1.73434
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,11,6.55155,3.5113,1.86585
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,12,6.37645,3.5113,1.81598
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,13,6.54643,3.5113,1.86439
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,14,6.37645,3.68742,1.72924
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,15,6.68979,3.51232,1.90466
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,16,6.54848,3.76525,1.73919
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,17,6.3785,3.51232,1.81603
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,18,6.55155,3.51232,1.86531
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,19,6.37645,3.68538,1.7302
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,20,6.37747,3.51232,1.81574
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,21,6.54643,3.8185,1.7144
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,22,6.37645,3.51232,1.81545
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,23,6.79526,3.51232,1.93469
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,2_skeletal_rotor_blend,16777216,64,24,6.37645,3.68435,1.73068
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,0,5.23584,3.78778,1.3823
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,1,5.67398,3.61882,1.56791
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,2,5.248,3.7888,1.38514
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,3,5.81632,3.61882,1.60724
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,4,5.41696,4.21888,1.28398
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,5,5.24902,3.61882,1.45048
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,6,5.59718,3.9383,1.42122
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,7,5.25005,3.61882,1.45076
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,8,5.87162,3.61779,1.62298
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,9,5.248,3.61779,1.45061
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,10,5.99245,3.61882,1.65591
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,11,5.24902,3.80006,1.3813
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,12,5.89517,3.61882,1.62903
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,13,5.24902,4.21786,1.24448
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,14,5.5552,3.61882,1.53509
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,15,5.62074,3.85843,1.45674
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,16,5.25005,3.61779,1.45117
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,17,6.05389,3.61984,1.67242
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,18,5.24902,3.77856,1.38916
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,19,6.00474,3.61984,1.65884
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,20,5.24902,4.19738,1.25055
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,21,5.24902,3.61882,1.45048
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,22,5.39853,3.87584,1.39287
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,23,5.41798,3.61882,1.49717
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,3_planetary_6dof_birotor,16777216,64,24,5.40467,4.13798,1.30611
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,0,16.0974,1.34656,11.9545
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,1,16.1731,1.35168,11.9652
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,2,16.085,1.34451,11.9634
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,3,16.0625,1.34554,11.9376
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,4,15.9263,1.34656,11.8274
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,5,16.2642,1.35066,12.0417
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,6,15.9846,1.35066,11.8347
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,7,15.7409,1.35066,11.6543
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,8,15.8484,1.34554,11.7785
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,9,16.1331,1.35066,11.9447
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,10,16.0635,1.34554,11.9384
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,11,15.7757,1.34656,11.7156
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,12,15.9693,1.35066,11.8234
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,13,16.4127,1.36909,11.988
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,14,16.2007,1.51654,10.6826
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,15,16.4289,1.34669,12.1995
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,16,16.1853,2.10022,7.70648
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,17,16.5793,1.34781,12.301
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,18,16.299,1.35168,12.0583
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,19,16.2345,1.34861,12.038
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,20,16.3881,1.34656,12.1703
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,21,16.2161,1.34758,12.0334
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,22,16.2355,1.34656,12.057
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,23,16.127,1.35475,11.904
+"NVIDIA GeForce RTX 5060 Ti",discrete_dgpu,4_e8_lattice_quantization,16777216,1,24,16.2396,1.34656,12.0601
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,0,4.0018,4.16528,0.960752
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,1,3.99768,4.16876,0.958961
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,2,3.99872,4.16548,0.959966
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,3,3.99688,4.1706,0.958347
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,4,4.00716,4.16544,0.962002
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,5,3.996,4.16516,0.959387
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,6,3.99964,4.16516,0.960261
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,7,3.99836,4.17148,0.958499
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,8,3.99796,4.16544,0.959793
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,9,3.99812,4.17788,0.956973
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,10,4.00456,4.17012,0.960299
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,11,3.9978,4.16596,0.959635
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,12,4.00708,4.1656,0.961945
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,13,3.99856,4.16768,0.959421
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,14,4.0002,4.17408,0.958343
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,15,3.99888,4.16636,0.959802
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,16,3.99988,4.16484,0.960392
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,17,3.99488,4.1646,0.959247
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,18,4.00168,4.16768,0.96017
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,19,3.9968,4.16924,0.95864
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,20,3.99964,4.1672,0.959791
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,21,3.99704,4.1664,0.959351
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,22,3.99796,4.1656,0.959756
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,23,3.9956,4.16668,0.958941
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_0pct,4194304,16,24,3.99684,4.16656,0.959266
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,0,3.99696,4.16616,0.959387
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,1,3.99864,4.16656,0.959698
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,2,3.99744,4.16816,0.959042
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,3,4.00188,4.17712,0.958048
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,4,3.995,4.17352,0.957226
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,5,4.00208,4.17476,0.958637
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,6,3.99804,4.16944,0.958891
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,7,4.00208,4.1842,0.956474
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,8,4.00868,4.18456,0.957969
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,9,4.00764,4.18948,0.956596
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,10,4.00472,4.19356,0.954969
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,11,4.00328,4.19172,0.955045
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,12,3.99968,4.17056,0.959027
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,13,4.00224,4.17912,0.957675
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,14,3.99884,4.17684,0.957384
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,15,4.001,4.1696,0.959564
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,16,3.99744,4.17236,0.958076
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,17,3.99536,4.17588,0.956771
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,18,4.0006,4.17028,0.959312
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,19,3.99536,4.18292,0.955161
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,20,3.99768,4.16744,0.959265
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,21,3.9974,4.17436,0.957608
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,22,3.99984,4.16716,0.959848
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,23,3.99748,4.17208,0.95815
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_25pct,4194304,16,24,3.99808,4.1694,0.95891
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,0,4.0012,4.16832,0.959907
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,1,3.99368,4.16592,0.958655
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,2,4.00068,4.16812,0.959828
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,3,3.99244,4.16524,0.958514
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,4,3.99804,4.16632,0.959609
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,5,3.99044,4.16636,0.957776
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,6,4.00084,4.1646,0.960678
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,7,3.9926,4.16332,0.958994
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,8,3.99628,4.17604,0.956954
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,9,3.99564,4.16436,0.959485
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,10,3.99788,4.16836,0.959101
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,11,3.99528,4.16544,0.95915
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,12,3.99672,4.1698,0.958492
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,13,3.99572,4.16864,0.958519
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,14,3.9976,4.17152,0.958308
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,15,3.99832,4.16632,0.959677
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,16,3.9964,4.17928,0.956241
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,17,3.99672,4.17136,0.958134
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,18,3.9962,4.17268,0.957706
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,19,3.99592,4.16616,0.959137
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,20,3.99956,4.16832,0.959514
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,21,3.99704,4.16668,0.959287
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,22,3.99624,4.17088,0.958129
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,23,3.99636,4.16924,0.958534
+"AMD Radeon(TM) Graphics",integrated_igpu,1A_simple_if_null_50pct,4194304,16,24,3.99652,4.17628,0.956957
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,0,3.61952,4.16736,0.86854
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,1,3.6306,4.16968,0.870714
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,2,3.61204,4.16564,0.867103
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,3,3.61168,4.17164,0.86577
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,4,3.61636,4.16688,0.867882
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,5,3.61152,4.17012,0.866047
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,6,3.60772,4.1654,0.866116
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,7,3.60712,4.17212,0.864577
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,8,3.6098,4.16664,0.866358
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,9,3.60892,4.17416,0.864586
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,10,3.61032,4.1698,0.865826
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,11,3.63724,4.16864,0.872524
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,12,3.62484,4.16724,0.869842
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,13,3.60812,4.16704,0.865871
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,14,3.61492,4.16592,0.867736
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,15,3.60556,4.1648,0.865722
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,16,3.61304,4.16628,0.86721
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,17,3.60592,4.16848,0.865044
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,18,3.61572,4.17648,0.865734
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,19,3.60952,4.16664,0.86629
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,20,3.60776,4.16952,0.86527
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,21,3.60784,4.16732,0.865746
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,22,3.61312,4.17128,0.86619
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,23,3.60784,4.16596,0.866028
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_0pct,4194304,16,24,3.60768,4.1684,0.865483
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,0,9.33296,4.16472,2.24096
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,1,9.33636,4.18296,2.232
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,2,9.33684,4.16692,2.24071
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,3,9.33748,4.1692,2.23963
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,4,9.34348,4.16708,2.24221
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,5,9.3304,4.16632,2.23948
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,6,9.33352,4.18152,2.23209
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,7,9.33744,4.1784,2.23469
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,8,9.3314,4.16612,2.23983
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,9,9.3406,4.16812,2.24096
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,10,9.33416,4.16656,2.24026
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,11,9.34028,4.16876,2.24054
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,12,9.34056,4.1684,2.2408
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,13,9.34016,4.16944,2.24015
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,14,9.33264,4.16556,2.24043
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,15,9.33592,4.16512,2.24145
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,16,9.34036,4.16776,2.2411
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,17,9.34,4.17124,2.23914
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,18,9.33276,4.16924,2.23848
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,19,9.33212,4.1654,2.24039
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,20,9.33144,4.1642,2.24087
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,21,9.3376,4.16508,2.24188
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,22,9.33236,4.16936,2.23832
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,23,9.33604,4.16848,2.23967
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_5pct,4194304,16,24,9.33644,4.16632,2.24093
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,0,10.7767,4.17032,2.58414
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,1,10.7693,4.17604,2.57884
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,2,10.7762,4.17596,2.58054
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,3,10.7692,4.17984,2.57647
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,4,10.7735,4.1854,2.57407
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,5,10.7727,4.1722,2.58202
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,6,10.773,4.1694,2.58383
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,7,10.7757,4.17292,2.58229
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,8,10.7756,4.17348,2.58192
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,9,10.7768,4.17736,2.57982
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,10,10.7755,4.17988,2.57795
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,11,10.7762,4.18184,2.57691
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,12,10.7724,4.17708,2.57894
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,13,10.7709,4.16872,2.58374
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,14,10.7676,4.16504,2.58522
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,15,10.7669,4.22,2.5514
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,16,10.7702,4.17328,2.58074
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,17,10.7738,4.17556,2.5802
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,18,10.7681,4.17324,2.58027
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,19,10.7757,4.17148,2.58318
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,20,10.7712,4.17796,2.57811
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,21,10.7686,4.1792,2.57672
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,22,10.7754,4.1672,2.58577
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,23,10.7697,4.16628,2.58496
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_25pct,4194304,16,24,10.771,4.16484,2.58616
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,0,10.7761,4.16548,2.58701
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,1,10.7724,4.16992,2.58337
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,2,10.7749,4.174,2.58143
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,3,10.7749,4.16556,2.58666
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,4,10.7778,4.17024,2.58447
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,5,10.7768,4.16852,2.58529
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,6,10.7781,4.16484,2.58788
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,7,10.7687,4.16436,2.58591
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,8,10.7724,4.17704,2.57895
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,9,10.7783,4.16544,2.58756
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,10,10.7793,4.16852,2.58588
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,11,10.7785,4.17948,2.57891
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,12,10.7802,4.16912,2.58573
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,13,10.7812,4.1694,2.58578
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,14,10.7812,4.1728,2.58368
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,15,10.7808,4.17244,2.58382
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,16,10.7805,4.16676,2.58726
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,17,10.7784,4.16512,2.58779
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,18,10.7812,4.16696,2.58732
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,19,10.781,4.16528,2.58829
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,20,10.7788,4.17432,2.58218
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,21,10.7786,4.1736,2.58258
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,22,10.7786,4.16968,2.58498
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,23,10.7791,4.16992,2.58496
+"AMD Radeon(TM) Graphics",integrated_igpu,1B_sfu_guard_null_50pct,4194304,16,24,10.7755,4.1754,2.58071
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,0,17.0976,8.64924,1.97677
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,1,17.1002,8.65528,1.9757
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,2,17.1018,8.65632,1.97564
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,3,17.1011,8.6556,1.97572
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,4,17.1015,8.65588,1.97571
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,5,17.1014,8.65552,1.97577
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,6,17.0988,8.65588,1.9754
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,7,17.0991,8.65616,1.97537
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,8,17.1013,8.6562,1.97561
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,9,17.1017,8.6556,1.9758
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,10,17.1011,8.65508,1.97585
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,11,17.0984,8.65024,1.97664
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,12,17.0956,8.64972,1.97643
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,13,17.094,8.65436,1.97518
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,14,17.0992,8.65528,1.97558
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,15,17.099,8.65472,1.97569
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,16,17.0986,8.65356,1.97591
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,17,17.0895,8.65016,1.97563
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,18,17.0918,8.65244,1.97538
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,19,17.092,8.65404,1.97503
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,20,17.0911,8.65296,1.97517
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,21,17.0962,8.65368,1.9756
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,22,17.0955,8.65356,1.97554
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,23,17.0926,8.65188,1.97559
+"AMD Radeon(TM) Graphics",integrated_igpu,2_skeletal_rotor_blend,4194304,16,24,17.0942,8.6542,1.97525
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,0,13.0642,9.24324,1.41338
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,1,13.0688,9.24132,1.41417
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,2,13.0712,9.2422,1.4143
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,3,13.0699,9.2446,1.41379
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,4,13.0738,9.24516,1.41413
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,5,13.073,9.24484,1.41408
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,6,13.073,9.24744,1.41369
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,7,13.07,9.24348,1.41397
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,8,13.0732,9.24388,1.41425
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,9,13.067,9.24428,1.41352
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,10,13.0722,9.2408,1.41462
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,11,13.0717,9.2424,1.41432
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,12,13.0712,9.24172,1.41437
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,13,13.0707,9.24308,1.4141
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,14,13.0711,9.24304,1.41415
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,15,13.0736,9.24372,1.41432
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,16,13.0721,9.23788,1.41506
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,17,13.069,9.24296,1.41395
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,18,13.0708,9.24168,1.41433
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,19,13.0689,9.23312,1.41544
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,20,13.0736,9.24264,1.41449
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,21,13.0702,9.24288,1.41408
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,22,13.0694,9.24184,1.41415
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,23,13.0692,9.242,1.41411
+"AMD Radeon(TM) Graphics",integrated_igpu,3_planetary_6dof_birotor,4194304,16,24,13.0723,9.24228,1.4144
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,0,16.9998,0.79976,21.2561
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,1,17.0012,0.79656,21.3433
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,2,16.9998,0.79724,21.3234
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,3,16.9997,0.80108,21.221
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,4,17.0022,0.79516,21.3821
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,5,17.001,0.79952,21.264
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,6,17.0022,0.80212,21.1965
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,7,17.0017,0.79736,21.3225
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,8,17.0001,0.7968,21.3355
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,9,17.002,0.80056,21.2376
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,10,17.0004,0.79808,21.3016
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,11,16.9991,0.79656,21.3406
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,12,17.0007,0.80324,21.1652
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,13,16.9973,0.79852,21.286
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,14,16.9966,0.79912,21.2692
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,15,16.9881,0.79776,21.2947
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,16,16.9937,0.7952,21.3704
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,17,16.9945,0.79796,21.2974
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,18,16.9992,0.796,21.3557
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,19,16.9997,0.7954,21.3725
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,20,17.0014,0.79676,21.3382
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,21,17.002,0.804,21.1468
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,22,17.0019,0.79864,21.2885
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,23,17.0016,0.79484,21.39
+"AMD Radeon(TM) Graphics",integrated_igpu,4_e8_lattice_quantization,1048576,1,24,17.0005,0.79612,21.3542

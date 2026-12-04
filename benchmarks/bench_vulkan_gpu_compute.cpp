@@ -43,7 +43,10 @@ struct PushConstants {
 
 struct TrialRecord {
     std::string gpu_name;
+    std::string gpu_type;
     std::string workload;
+    uint32_t elements;
+    uint32_t iters;
     uint32_t trial_idx;
     double base_ms;
     double dip_ms;
@@ -344,12 +347,13 @@ static void benchmark_device(VkPhysicalDevice pdev, const std::vector<uint32_t>&
                                        ts.data(), sizeof(uint64_t),
                                        VK_QUERY_RESULT_64_BIT | VK_QUERY_RESULT_WAIT_BIT));
 
+        const char* dev_type_str = is_igpu_scale ? "integrated_igpu" : "discrete_dgpu";
         std::vector<double> tb(trials), td(trials), tr(trials);
         for (uint32_t t = 0; t < trials; ++t) {
             tb[t] = static_cast<double>(ts[4u * t + 1u] - ts[4u * t + 0u]) * ns_per_tick * 1e-6;
             td[t] = static_cast<double>(ts[4u * t + 3u] - ts[4u * t + 2u]) * ns_per_tick * 1e-6;
             tr[t] = tb[t] / td[t];
-            all_records.push_back({props.deviceName, wname, t, tb[t], td[t], tr[t]});
+            all_records.push_back({props.deviceName, dev_type_str, wname, count_elems, iters, t, tb[t], td[t], tr[t]});
         }
 
         VkDeviceSize copy_bytes = static_cast<VkDeviceSize>(count_elems) * sizeof(float) * 4u;
@@ -384,17 +388,23 @@ static void benchmark_device(VkPhysicalDevice pdev, const std::vector<uint32_t>&
     std::printf("====================================================================================================\n");
 
     if (!first_dev) json_summary += ",\n";
-    json_summary += std::string("  {\n    \"device\": \"") + props.deviceName + "\",\n    \"workloads\": [\n";
+    char dev_hdr[512];
+    std::snprintf(dev_hdr, sizeof(dev_hdr),
+                  "  {\n    \"device\": \"%s\",\n    \"device_type\": \"%s\",\n"
+                  "    \"ssbo_mb\": %.1f,\n    \"vec4_threads\": %u,\n    \"iters\": %u,\n    \"e8_vectors\": %u,\n    \"workloads\": [\n",
+                  props.deviceName, is_igpu_scale ? "integrated_igpu" : "discrete_dgpu",
+                  static_cast<double>(BYTES) / (1024.0 * 1024.0), N, ITERS, N_E8);
+    json_summary += dev_hdr;
     bool first_w = true;
-    auto append_json = [&](const char* wn, const PairStats& p) {
+    auto append_json = [&](const char* wn, uint32_t elems, uint32_t its, const PairStats& p) {
         if (!first_w) json_summary += ",\n";
         first_w = false;
-        char buf[512];
+        char buf[640];
         std::snprintf(buf, sizeof(buf),
-                      "      {\"workload\": \"%s\", \"base_med_ms\": %.4f, \"dip_med_ms\": %.4f, "
+                      "      {\"workload\": \"%s\", \"elements\": %u, \"iters\": %u, \"base_med_ms\": %.4f, \"dip_med_ms\": %.4f, "
                       "\"speedup_med\": %.4f, \"speedup_p25\": %.4f, \"speedup_p75\": %.4f, "
                       "\"speedup_iqr\": %.4f, \"min_ratio\": %.4f, \"nans\": %u}",
-                      wn, p.base.med, p.dip.med, p.ratio.med, p.ratio.p25, p.ratio.p75,
+                      wn, elems, its, p.base.med, p.dip.med, p.ratio.med, p.ratio.p25, p.ratio.p75,
                       p.ratio.iqr, p.min_ratio, p.nan_count);
         json_summary += buf;
     };
@@ -405,7 +415,7 @@ static void benchmark_device(VkPhysicalDevice pdev, const std::vector<uint32_t>&
         std::snprintf(wn, sizeof(wn), "1A_simple_if_null_%dpct", pct);
         upload_inputs(pct * 0.01f);
         auto pr = run_interleaved_pair(wn, N, 1u, 0u, ITERS, 24u, 25u);
-        append_json(wn, pr);
+        append_json(wn, N, ITERS, pr);
         std::printf("  Null %2d%% | Base: %6.3f ms | Dip: %6.3f ms | Paired Med: %.2fx [P25-P75: %.2f-%.2fx, IQR %.2f] | MinRatio: %.2fx | NaNs: %u\n",
                     pct, pr.base.med, pr.dip.med, pr.ratio.med, pr.ratio.p25, pr.ratio.p75, pr.ratio.iqr, pr.min_ratio, pr.nan_count);
     }
@@ -416,21 +426,21 @@ static void benchmark_device(VkPhysicalDevice pdev, const std::vector<uint32_t>&
         std::snprintf(wn, sizeof(wn), "1B_sfu_guard_null_%dpct", pct);
         upload_inputs(pct * 0.01f);
         auto pr = run_interleaved_pair(wn, N, 8u, 0u, ITERS, 24u, 25u);
-        append_json(wn, pr);
+        append_json(wn, N, ITERS, pr);
         std::printf("  Null %2d%% | Base: %6.3f ms | Dip: %6.3f ms | Paired Med: %.2fx [P25-P75: %.2f-%.2fx, IQR %.2f] | MinRatio: %.2fx | NaNs: %u\n",
                     pct, pr.base.med, pr.dip.med, pr.ratio.med, pr.ratio.p25, pr.ratio.p75, pr.ratio.iqr, pr.min_ratio, pr.nan_count);
     }
 
     upload_inputs(0.0f);
     auto pr_rot = run_interleaved_pair("2_skeletal_rotor_blend", N, 2u, 3u, ITERS, 24u, 25u);
-    append_json("2_skeletal_rotor_blend", pr_rot);
+    append_json("2_skeletal_rotor_blend", N, ITERS, pr_rot);
     std::printf("\n[2] 3D Skeletal Rotor Blend (SFU SLERP vs. Zero-Trig + 2x Newton Polish):\n");
     std::printf("  SLERP: %6.3f ms | Dipolar: %6.3f ms (%.2f Gblend/s) | Paired Med: %.2fx [P25-P75: %.2f-%.2fx, IQR %.2f] | MinRatio: %.2fx | NaNs: %u\n",
                 pr_rot.base.med, pr_rot.dip.med, (total_ops_g * 1e3) / pr_rot.dip.med,
                 pr_rot.ratio.med, pr_rot.ratio.p25, pr_rot.ratio.p75, pr_rot.ratio.iqr, pr_rot.min_ratio, pr_rot.nan_count);
 
     auto pr_6dof = run_interleaved_pair("3_planetary_6dof_birotor", N, 6u, 7u, ITERS, 24u, 25u);
-    append_json("3_planetary_6dof_birotor", pr_6dof);
+    append_json("3_planetary_6dof_birotor", N, ITERS, pr_6dof);
     std::printf("\n[3] Planetary 6DoF Pose Encoding (Trig+Sqrt Dual Quat vs. Zero-Trig S3xS3 Bi-Rotor):\n");
     std::printf("  DualQuat: %6.3f ms | Dipolar: %6.3f ms (%.2f Gpose/s) | Paired Med: %.2fx [P25-P75: %.2f-%.2fx, IQR %.2f] | MinRatio: %.2fx | NaNs: %u\n",
                 pr_6dof.base.med, pr_6dof.dip.med, (total_ops_g * 1e3) / pr_6dof.dip.med,
@@ -438,7 +448,7 @@ static void benchmark_device(VkPhysicalDevice pdev, const std::vector<uint32_t>&
 
     // [4] 8D E8 Lattice Quantization (iters = 1u: single-pass quantization over N_E8 8D vectors)
     auto pr_e8 = run_interleaved_pair("4_e8_lattice_quantization", N_E8, 4u, 5u, 1u, 24u, 25u);
-    append_json("4_e8_lattice_quantization", pr_e8);
+    append_json("4_e8_lattice_quantization", N_E8, 1u, pr_e8);
     std::printf("\n[4] 8D E8 Lattice Quantization (%u 8D vectors, 1 pass per vector):\n", N_E8);
     std::printf("  240-Root: %6.3f ms | O(8) E8: %6.3f ms (%.2f Gvec/s) | Paired Med: %.2fx [P25-P75: %.2f-%.2fx, IQR %.2f] | MinRatio: %.2fx | NaNs: %u\n",
                 pr_e8.base.med, pr_e8.dip.med, (static_cast<double>(N_E8) * 1e-6) / pr_e8.dip.med,
@@ -541,9 +551,10 @@ int main(int argc, char** argv) {
 
     if (csv_path) {
         std::ofstream cf(csv_path);
-        cf << "gpu_device,workload,trial,baseline_ms,dipolar_ms,paired_speedup\n";
+        cf << "gpu_device,gpu_type,workload,elements,iters,trial,baseline_ms,dipolar_ms,paired_speedup\n";
         for (const auto& r : all_records) {
-            cf << "\"" << r.gpu_name << "\"," << r.workload << "," << r.trial_idx << ","
+            cf << "\"" << r.gpu_name << "\"," << r.gpu_type << "," << r.workload << ","
+               << r.elements << "," << r.iters << "," << r.trial_idx << ","
                << r.base_ms << "," << r.dip_ms << "," << r.ratio << "\n";
         }
         std::printf("\n[EXPORT] Wrote %zu raw trial rows to %s\n", all_records.size(), csv_path);

@@ -55,16 +55,21 @@ def main() -> int:
         print(f"[FAIL] Missing JSON: {JSON_PATH}")
         return 1
 
-    grouped: dict[tuple[str, str], list[tuple[int, float, float, float]]] = defaultdict(list)
+    grouped: dict[tuple[str, str], list[tuple[int, int, int, float, float, float]]] = defaultdict(list)
     with CSV_PATH.open("r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         for row in reader:
             dev = row["gpu_device"]
             wl = row["workload"]
+            elems = int(row["elements"])
+            iters = int(row["iters"])
             trial = int(row["trial"])
             b_ms = float(row["baseline_ms"])
             d_ms = float(row["dipolar_ms"])
             sp = float(row["paired_speedup"])
+            if elems <= 0 or iters <= 0:
+                print(f"[FAIL] Invalid scale ({elems} x {iters}) in {dev}/{wl} trial {trial}")
+                return 1
             if not (math.isfinite(b_ms) and math.isfinite(d_ms) and math.isfinite(sp)):
                 print(f"[FAIL] Non-finite value in {dev}/{wl} trial {trial}")
                 return 1
@@ -74,7 +79,7 @@ def main() -> int:
             if abs((b_ms / d_ms) - sp) > 2e-3:
                 print(f"[FAIL] Ratio mismatch in {dev}/{wl} trial {trial}: {b_ms}/{d_ms} != {sp}")
                 return 1
-            grouped[(dev, wl)].append((trial, b_ms, d_ms, b_ms / d_ms))
+            grouped[(dev, wl)].append((trial, elems, iters, b_ms, d_ms, b_ms / d_ms))
 
     summary = json.loads(JSON_PATH.read_text(encoding="utf-8"))
     devices = summary.get("devices", [])
@@ -94,12 +99,15 @@ def main() -> int:
             if len(rows) != 25:
                 print(f"[FAIL] Expected 25 trials for {dev_name}/{wl}, got {len(rows)}")
                 return 1
-            b_min, _, b_med, _, _ = compute_stats([r[1] for r in rows])
-            d_min, _, d_med, _, _ = compute_stats([r[2] for r in rows])
-            _, sp_p25, sp_med, sp_p75, sp_iqr = compute_stats([r[3] for r in rows])
+            b_min, _, b_med, _, _ = compute_stats([r[3] for r in rows])
+            d_min, _, d_med, _, _ = compute_stats([r[4] for r in rows])
+            _, sp_p25, sp_med, sp_p75, sp_iqr = compute_stats([r[5] for r in rows])
             min_ratio = b_min / d_min
 
             ref = wl_map[wl]
+            if rows[0][1] != ref["elements"] or rows[0][2] != ref["iters"]:
+                print(f"[FAIL] Scale mismatch in {dev_name}/{wl}")
+                return 1
             checks = [
                 ("base_med_ms", b_med, ref["base_med_ms"]),
                 ("dip_med_ms", d_med, ref["dip_med_ms"]),
