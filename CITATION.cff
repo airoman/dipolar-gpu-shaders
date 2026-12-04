@@ -7,8 +7,8 @@ authors:
     given-names: "Mariano Martín"
     affiliation: "Independent Researcher (Computer Engineering studies, Universidad Autónoma Metropolitana (UAM) Azcapotzalco, Mexico)"
     orcid: "https://orcid.org/0009-0005-6194-1845"
-version: "1.0.0"
-date-released: "2026-12-01"
+version: "1.1.0"
+date-released: "2026-12-04"
 repository-code: "https://github.com/airoman/dipolar-gpu-shaders"
 url: "https://github.com/airoman/dipolar-gpu-shaders"
 license: "Apache-2.0"
@@ -16,6 +16,7 @@ keywords:
   - "Dipolar Geometry"
   - "GPU Shaders"
   - "Branchless Programming"
+  - "Vulkan"
   - "GLSL"
   - "HLSL"
   - "WGSL"
@@ -24,4 +25,4 @@ keywords:
   - "Computer Graphics"
   - "Lean 4"
 abstract: >-
-  Production single-header branchless GPU math library across 5 shader backends (GLSL, HLSL, WGSL, CUDA, Unity Compute) paired with a zero-dependency WebGL2 playground and 200,009-input edge-case stress benchmark (0 NaN/Inf, exact odd symmetry), backed by Lean 4 proofs in the Dipolar Geometry series.
+  Production single-header branchless GPU math library across 5 shader backends (GLSL, HLSL, WGSL, CUDA, Unity Compute) paired with a reproducible multi-vendor Vulkan 1.4 compute benchmark suite (500 raw paired trial rows across discrete NVIDIA RTX 5060 Ti and integrated AMD Radeon RDNA2, SPIR-V + CSV CI validation, 0 NaN/Inf).

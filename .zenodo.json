@@ -1,7 +1,8 @@
 {
   "title": "Dipolar GPU Shaders: Branchless, Zero-NaN Primitives for GLSL, HLSL, WGSL, CUDA & Unity Compute",
+  "version": "1.1.0",
   "upload_type": "software",
-  "description": "Production single-header branchless GPU math library across 5 shader backends (GLSL, HLSL, WGSL, CUDA, Unity Compute) paired with a zero-dependency WebGL2 playground and 200,009-input edge-case stress benchmark (0 NaN/Inf, exact odd symmetry), backed by Lean 4 proofs in the Dipolar Geometry series.",
+  "description": "Production single-header branchless GPU math library across 5 shader backends (GLSL, HLSL, WGSL, CUDA, Unity Compute) paired with a reproducible multi-vendor Vulkan 1.4 compute benchmark suite (500 raw paired trial rows across discrete NVIDIA RTX 5060 Ti and integrated AMD Radeon RDNA2, SPIR-V + CSV CI validation, 0 NaN/Inf) reporting SIMT CSEL parity (0.96x-1.13x) and SFU-free speedups (1.82x-1.98x 3D rotor, 1.41x-1.45x 6DoF, 11.95x-21.30x E_8 quantization).",
   "creators": [
     {
       "name": "Ramírez Tamayo, Mariano Martín",
