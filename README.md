@@ -1,5 +1,6 @@
 # Dipolar GPU Shaders (`dipolar-gpu-shaders`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24964900.svg)](https://doi.org/10.5281/zenodo.24964900)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4 Verified](https://img.shields.io/badge/Math_Basis-Lean_4_Verified-success)](#5-dipolar-geometry-series)
 [![Series](https://img.shields.io/badge/Series-Dipolar_Geometry-blueviolet)](#5-dipolar-geometry-series)
